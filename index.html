@@ -63,7 +63,7 @@
   .topo { position: sticky; top: 0; z-index: 20; background: rgba(247, 240, 225, .92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(110, 20, 35, .1); }
   .topo .caixa { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
   .logo { font-family: var(--titulo); font-weight: 600; font-size: 1.15rem; text-decoration: none; letter-spacing: .02em; }
-  .menu { display: flex; gap: 22px; font-size: .9rem; }
+  .menu { display: flex; gap: 22px; font-size: .9rem; margin-left: auto; }
   .menu a { text-decoration: none; color: var(--suave); }
   .menu a:hover { color: var(--vinho); }
   .topo .botao { min-height: 40px; padding: 0 18px; font-size: .85rem; }
@@ -226,6 +226,13 @@
   .depoimento figcaption { display: flex; align-items: center; gap: 12px; font-size: .85rem; color: var(--claro-suave); }
   .depoimento figcaption img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #fff; }
   .depoimento b { color: var(--creme-claro); display: block; }
+  .ver-print { align-self: flex-start; font: inherit; font-size: .82rem; font-weight: 600; color: var(--dourado); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .ver-print:focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; }
+  .print-original { border: 0; padding: 0; background: transparent; max-width: min(92vw, 460px); max-height: 92vh; }
+  .print-original::backdrop { background: rgba(26, 16, 12, .82); }
+  .print-original img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; border-radius: 14px; background: #fff; }
+  .print-original p { color: var(--creme-claro); text-align: center; font-size: .85rem; margin: 10px 0 0; }
+  .print-original button { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(26, 16, 12, .75); color: #fff; font-size: 1.1rem; cursor: pointer; }
 
   /* Casal */
   .casal { display: grid; gap: 22px; align-items: center; background: #fff; border-radius: var(--raio); padding: 18px; box-shadow: 0 14px 30px -22px rgba(26, 16, 12, .5); }
@@ -277,6 +284,11 @@
   .pacote li { padding-left: 26px; position: relative; font-size: .95rem; }
   .pacote li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--vinho); font-weight: 700; }
   .pacote .botao { width: 100%; }
+  .formato-n { font-family: var(--titulo); font-style: italic; font-size: 1.6rem; color: var(--dourado); line-height: 1; margin-bottom: 14px; }
+  .pacote.fmt.mais { background: var(--vinho); color: var(--creme-claro); }
+  .pacote.fmt.mais .para { color: var(--claro-suave); }
+  .pacote.fmt.mais li::before { color: var(--dourado); }
+  .pacote.fmt.mais .botao { background: var(--creme-claro); color: var(--vinho); }
   .selo-uso { display: inline-block; margin-top: 14px !important; background: #fff; border: 1px solid var(--dourado); color: var(--vinho) !important; border-radius: 999px; padding: 8px 18px; font-size: .9rem; font-weight: 600; }
   .presente { display: flex; gap: 10px; align-items: flex-start; margin: -8px 0 20px; padding: 12px 14px; border-radius: 14px; background: #fbf1dc; border: 1px dashed var(--dourado); font-size: .88rem; color: var(--texto); line-height: 1.4; }
   .presente span { font-weight: 500; }
@@ -319,6 +331,10 @@
   .capa-prova b { color: var(--vinho); }
   @media (max-width: 760px) { .capa-nichos { max-width: none; margin: -8px 0 20px; justify-content: center; } .capa-quem, .capa-prova { text-align: center; } }
   .topo .botao { transition: opacity .3s; }
+  .idioma { display: inline-flex; padding: 4px; border: 1.5px solid rgba(110, 20, 35, .18); border-radius: 999px; background: rgba(255, 255, 255, .5); margin-left: auto; }
+  .idioma button { font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .08em; min-width: 40px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--suave); cursor: pointer; }
+  .idioma button[aria-pressed="true"] { background: var(--marrom); color: var(--creme-claro); }
+  .idioma button:focus-visible { outline: 2px solid var(--vinho); outline-offset: 2px; }
   .topo .botao.escondido { opacity: 0; pointer-events: none; }
   /* Público */
   .publico { margin-top: 18px; background: #fff; border-radius: var(--raio); padding: 24px; box-shadow: 0 14px 30px -22px rgba(26, 16, 12, .5); text-align: center; }
@@ -363,7 +379,7 @@
       <a href="#trabalhos">Trabalhos</a>
       <a href="#porque">Papo rápido</a>
       <a href="#resultados">Resultados</a>
-      <a href="#pacotes">Pacotes</a>
+      <a href="#pacotes">Formatos</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="botao botao-vinho escondido" id="topoCta" data-whats="Olá, Débora! Vi o seu portfólio e quero conversar sobre um projeto de UGC.">Pedir orçamento</a>
@@ -475,16 +491,16 @@
         <a class="botao botao-borda" href="midia-kit-debora-dominique.pdf" target="_blank" rel="noopener" style="color:var(--vinho)">Baixar mídia kit completo</a>
       </div>
       <div class="depoimentos">
-        <figure class="depoimento aparecer">
+        <figure class="depoimento aparecer" data-print="img/prints/kaisan.jpg">
           <span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
           <blockquote>"A Débora é super atenciosa, pontual e responsável, cumpre com os prazos sem problemas, segue o briefing perfeitamente, além de ser super disposta e solicita!"</blockquote>
           <figcaption><img src="img/logos/kaisan.jpg" alt=""><span><b>Kaisan</b>Trabalharia comigo de novo</span></figcaption>
         </figure>
-        <figure class="depoimento aparecer">
+        <figure class="depoimento aparecer" data-print="img/prints/glowden.jpg">
           <blockquote>"Seu conteúdo é muito bem feito, dá pra ver o cuidado na edição, na estética e principalmente no jeito que você comunica, tudo fica natural, leve e alinhado com a nossa marca."</blockquote>
           <figcaption><img src="img/logos/glowden.jpg" alt=""><span><b>Glowden</b>Parceria de UGC</span></figcaption>
         </figure>
-        <figure class="depoimento aparecer">
+        <figure class="depoimento aparecer" data-print="img/prints/oasis.jpg">
           <blockquote>"Já ganhamos mais de 60 seguidores vindo do vídeo. Realmente, faz a diferença ter um vídeo profissional, chama mais atenção e todo mundo vem seguir!!!"</blockquote>
           <figcaption><img src="img/logos/oasis.jpg" alt=""><span><b>Oásis da Vida Day Spa</b>Vídeo impulsionado nos stories</span></figcaption>
         </figure>
@@ -546,24 +562,13 @@
   <section id="pacotes">
     <div class="caixa">
       <div class="cabeca aparecer">
-        <span class="rotulo">Pacotes</span>
-        <h2>Escolha um <em>ponto de partida</em></h2>
-        <p>Escolha o pacote e me chama no WhatsApp: a mensagem já vai com o nome dele.</p>
-        <p class="selo-uso">✓ Direito de uso de todos os vídeos e fotos UGC por 6 meses já incluso em todos os pacotes, inclusive em anúncios.</p>
+        <span class="rotulo">Formatos</span>
+        <h2>Formatos que <em>eu crio</em></h2>
+        <p>Escolha o formato e me chama no WhatsApp: eu monto a proposta de acordo com o que a sua marca precisa.</p>
+        <p class="selo-uso">✓ Direito de uso por 6 meses incluso, inclusive em anúncios.</p>
       </div>
       <div class="pacotes" id="listaPacotes"></div>
-      <div class="avulsos aparecer">
-        <h3>Ou monte do seu jeito</h3>
-        <ul>
-          <li>Vídeo UGC<b>R$ 350</b></li>
-          <li>Foto UGC<b>R$ 70</b></li>
-          <li>Collab no meu Instagram<b>R$ 700</b></li>
-          <li>Vídeo em casal (vídeo completo)<b>R$ 700</b></li>
-          <li>+2 ganchos extras no mesmo vídeo<b>R$ 70</b></li>
-          <li>Mais tempo em anúncios<b>a partir de R$ 250</b></li>
-        </ul>
-      </div>
-      <p class="outro aparecer">Precisa de outra combinação, collab ou uso em anúncios? <a data-whats="Olá, Débora! Vi seu portfólio e quero uma proposta personalizada para a minha marca." href="#">Me chama que eu monto.</a></p>
+      <p class="outro aparecer">Quer mais de um formato, vídeo em casal ou um pacote para o mês? <a data-whats="Olá, Débora! Vi seu portfólio e quero uma proposta personalizada para a minha marca." href="#">Me chama que eu monto.</a></p>
     </div>
   </section>
 
@@ -659,29 +664,24 @@ const VIDEOS = [
   { nicho: 'Moda', titulo: 'Camiseta em casal', marca: 'Minimal Club', formato: 'Casal', youtube: 'Y6ZI7AHrTJY' }
 ];
 
-// Preço avulso (o mesmo da lista "Ou monte do seu jeito"): usado para mostrar a economia de cada pacote
-const AVULSO = { video: 350, foto: 70 };
-const PACOTES = [
-  { nome: 'Primeiro encontro', preco: '620', videos: 2, fotos: 2, para: 'Ideal para as primeiras parcerias ou para testar conteúdo.', itens: ['2 vídeos UGC', '2 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses (vídeos e fotos)'] },
-  { nome: 'Rotina', preco: '900', videos: 3, fotos: 3, para: 'Para marcas que querem presença contínua e conteúdo variado.', destaque: 'Mais escolhido', itens: ['3 vídeos UGC', '3 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses (vídeos e fotos)'] },
-  { nome: 'Parceria completa', preco: '1.450', videos: 5, fotos: 5, para: 'Campanha completa para quem busca impacto máximo.', itens: ['5 vídeos UGC', '5 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses (vídeos e fotos)'], presente: 'Automação ManyChat de presente: o link de compra chega sozinho para quem comenta.' }
-];
-// Ofertas para marca que anuncia: só aparecem quando a Débora definir o preço (preco: null = escondida)
-const OFERTAS_ANUNCIO = [
-  { nome: 'Teste de anúncio', preco: '420', videos: 1, fotos: 0, para: 'Para a marca descobrir qual gancho vende mais.', itens: ['1 vídeo UGC', '3 aberturas diferentes (2 ganchos extras)', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses'] },
-  { nome: 'Mensal', preco: null, para: 'Vídeos todo mês, com calendário de entrega.', itens: ['Número fixo de vídeos por mês', 'Calendário de entrega', 'Roteiro', 'Gravação + edição'] }
+// Formatos (sem preço: o valor é combinado na conversa, de acordo com o escopo)
+const FORMATOS = [
+  { nome: 'Vídeo para anúncio', texto: 'Criativos para tráfego pago, com gancho forte e roteiro pensado para vender.', itens: ['Gancho nos 3 primeiros segundos', 'Ganchos extras para testar', 'Direito de uso em anúncios'], destaque: true },
+  { nome: 'Vídeo UGC orgânico', texto: 'Conteúdo para as redes da marca, com cara de indicação de amiga.', itens: ['Review e unboxing', 'Rotina e tutorial', 'Experiência em restaurante, salão ou clínica'] },
+  { nome: 'Fotos UGC', texto: 'O produto na rotina, para anúncio, site, marketplace e redes.', itens: ['Produto em uso', 'Detalhe e textura', 'Site e marketplace'] },
+  { nome: 'Collab', texto: 'Publicação em collab no meu Instagram, para o meu público conhecer a sua marca.', itens: ['Reels em collab', '18 mil seguidores', '88,8% de público feminino'] }
 ];
 
 const DUVIDAS = [
-  { p: 'Os pacotes incluem direito de uso?', r: 'Sim. Todos os pacotes já incluem 6 meses de direito de uso dos vídeos, inclusive em anúncios. Mais tempo de uso entra à parte, e exclusividade é sob consulta.' },
+  { p: 'O direito de uso está incluso?', r: 'Sim. Todo conteúdo já inclui 6 meses de direito de uso, inclusive em anúncios. Mais tempo de uso entra à parte, e exclusividade é sob consulta.' },
   { p: 'Qual o prazo?', r: 'Até 10 dias corridos depois de receber o produto. Tem data de campanha? Me avisa no início.' },
   { p: 'Você escreve o roteiro?', r: 'Sim. Eu proponho e você aprova antes de eu gravar. Se você já tiver um roteiro, eu gravo a partir dele.' },
   { p: 'Em que formato o vídeo chega?', r: 'Vertical 9:16, gravado em 4K com equipamento próprio, editado e com trilha licenciada.' },
   { p: 'Quantos ajustes estão inclusos?', r: 'Até 2 ajustes inclusos, depois que você vê a primeira versão.' },
-  { p: 'O vídeo em casal é um adicional?', r: 'Não. Os R$ 700 são o preço do vídeo completo, gravado por mim e pelo Pedro.' },
+  { p: 'O vídeo em casal é um adicional?', r: 'Não. É um vídeo completo, gravado por mim e pelo Pedro, com orçamento próprio.' },
   { p: 'O direito de uso vale para as fotos?', r: 'Sim. Os 6 meses valem para os vídeos e para as fotos.' },
   { p: 'Você emite nota fiscal?', r: 'Sim. O pagamento é por Pix, com 50% na assinatura do contrato.' },
-  { p: 'O que são os ganchos extras?', r: 'São aberturas diferentes para o mesmo vídeo, para a marca testar qual prende mais no anúncio. Dois ganchos extras no mesmo vídeo custam R$ 70.' },
+  { p: 'O que são os ganchos extras?', r: 'São aberturas diferentes para o mesmo vídeo, para a marca testar qual prende mais no anúncio. Eles entram na proposta quando você pedir.' },
   { p: 'O que a collab inclui?', r: 'A publicação do vídeo em collab no meu perfil do Instagram, junto com o perfil da marca.' },
   { p: 'Você faz exclusividade?', r: 'Sim, sob consulta. Me chama no WhatsApp e me conta o período e o segmento.' },
   { p: 'Você grava fora de casa?', r: 'Sim: restaurantes, lojas, clínicas e passeios em BH, e também em viagens.' }
@@ -757,16 +757,12 @@ $('atalhosNicho').addEventListener('click', (e) => {
 $('verMais').addEventListener('click', () => { limite += 8; desenharGaleria(); });
 desenharGaleria();
 
-// Pacotes (sem preço: o valor é combinado na conversa)
-const reais = (n) => n.toLocaleString('pt-BR');
-const valorDe = (p) => Number(String(p.preco).replace(/\./g, ''));
-const avulsoDe = (p) => (p.videos || 0) * AVULSO.video + (p.fotos || 0) * AVULSO.foto;
-$('listaPacotes').innerHTML = [...PACOTES, ...OFERTAS_ANUNCIO.filter((o) => o.preco)].map((p) => `<div class="pacote aparecer ${p.destaque ? 'mais' : ''}">
-  ${p.destaque ? `<span class="faixa">${esc(p.destaque)}</span>` : ''}
-  <h3>${esc(p.nome)}</h3><p class="preco"><small>R$</small><strong>${esc(p.preco)}</strong></p>${avulsoDe(p) > valorDe(p) ? `<p class="economia"><s>R$ ${reais(avulsoDe(p))} no avulso</s> · <b>você economiza R$ ${reais(avulsoDe(p) - valorDe(p))}</b></p>` : ''}<p class="para">${esc(p.para)}</p>
-  <ul>${p.itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-  ${p.presente ? `<p class="presente">🎁 <span>${esc(p.presente)}</span></p>` : ''}
-  <a class="botao ${p.destaque ? 'botao-vinho' : 'botao-borda'}" data-whats="${esc(`Olá, Débora! Vi seu portfólio e quero uma proposta do pacote ${p.nome}.`)}">Pedir proposta</a>
+// Formatos
+$('listaPacotes').innerHTML = FORMATOS.map((f, i) => `<div class="pacote fmt aparecer ${f.destaque ? 'mais' : ''}">
+  <span class="formato-n">0${i + 1}</span>
+  <h3>${esc(f.nome)}</h3><p class="para">${esc(f.texto)}</p>
+  <ul>${f.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  <a class="botao ${f.destaque ? 'botao-vinho' : 'botao-borda'}" data-whats="${esc(`Olá, Débora! Vi seu portfólio e quero um orçamento de ${f.nome}.`)}">Quero esse</a>
 </div>`).join('');
 
 // Dúvidas
@@ -808,5 +804,34 @@ player.addEventListener('close', () => { $('playerVideo').innerHTML = ''; });
 const obs = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('visivel'); obs.unobserve(x.target); } }), { threshold: .12 }) : null;
 document.querySelectorAll('.aparecer').forEach((el) => (obs ? obs.observe(el) : el.classList.add('visivel')));
 </script>
+<dialog class="print-original" id="printOriginal" aria-label="Print original do elogio">
+  <button type="button" aria-label="Fechar">✕</button>
+  <img alt="">
+  <p></p>
+</dialog>
+<script>
+/* "Ver print": aparece só nos depoimentos que já têm o print em img/prints/ */
+(function () {
+  const caixa = document.getElementById("printOriginal");
+  if (!caixa || !caixa.showModal) return;
+  const foto = caixa.querySelector("img"), legenda = caixa.querySelector("p");
+  caixa.querySelector("button").onclick = () => caixa.close();
+  caixa.addEventListener("click", (e) => { if (e.target === caixa) caixa.close(); });
+  document.querySelectorAll(".depoimento[data-print]").forEach((fig) => {
+    const src = fig.dataset.print, teste = new Image();
+    teste.onload = () => {
+      const marca = (fig.querySelector("figcaption b") || {}).textContent || "marca";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ver-print"; b.textContent = "Ver print";
+      b.setAttribute("aria-label", "Ver o print original do elogio da " + marca);
+      b.onclick = () => { foto.src = src; foto.alt = "Print da mensagem da " + marca; legenda.textContent = "Mensagem original da " + marca; caixa.showModal(); };
+      fig.querySelector("blockquote").after(b);
+    };
+    teste.src = src;
+  });
+})();
+</script>
+<script src="js/idioma.js"></script>
+<script src="js/natal.js"></script>
 </body>
 </html>

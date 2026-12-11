@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de gravação | Débora Dominique</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Ficha de gravação · Débora Dominique">
+<meta property="og:description" content="Roteiro, storyboard e mood do vídeo, numa página só.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://deboradominique.com/img/og.jpg">
+<meta name="theme-color" content="#1a100c">
+<link rel="icon" type="image/svg+xml" href="img/icone.svg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vinho: #6e1423; --vinho-escuro: #3d0b14;
+    --creme: #f1e6cf; --creme-claro: #f7f0e1; --papel: #fffaf1;
+    --dourado: #c9a86a; --dourado-escuro: #8a6a2f;
+    --marrom: #2a1a14; --marrom-profundo: #1a100c;
+    --texto: #2a1a14; --texto-suave: #5b463b;
+    --texto-claro: #f1e6cf; --texto-claro-suave: rgba(241,230,207,.78);
+    --linha: rgba(42,26,20,.14);
+    --titulo: "Playfair Display", Georgia, serif;
+    --corpo: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--corpo); line-height: 1.6; color: var(--texto); background: var(--creme); }
+  h1, h2, h3, p, ul { margin: 0; }
+  [hidden] { display: none !important; }
+  .caixa { width: min(100% - 32px, 960px); margin-inline: auto; }
+  .sobre { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--dourado-escuro); }
+  button { font: inherit; cursor: pointer; }
+  :is(button, input, textarea, select, [contenteditable]):focus-visible { outline: 3px solid var(--dourado-escuro); outline-offset: 2px; }
+
+  /* Barra de ferramentas */
+  .barra { position: sticky; top: 0; z-index: 10; background: var(--vinho-escuro); color: var(--texto-claro); border-bottom: 1px solid rgba(201,168,106,.3); }
+  .barra .caixa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; }
+  .barra select { font: inherit; font-size: .88rem; max-width: 240px; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(201,168,106,.5); background: var(--marrom-profundo); color: var(--texto-claro); }
+  .barra .esp { flex: 1; }
+  .bt { font-size: .86rem; font-weight: 600; border-radius: 999px; padding: 8px 15px; border: 1px solid rgba(201,168,106,.55); background: transparent; color: var(--texto-claro); }
+  .bt.cheio { background: var(--dourado); border-color: var(--dourado); color: var(--marrom-profundo); }
+  .salvo { font-size: .78rem; color: var(--texto-claro-suave); }
+
+  /* Abertura */
+  .abertura { background: var(--marrom-profundo); color: var(--texto-claro); padding: 48px 0 64px; }
+  .abertura .sobre { color: var(--dourado); }
+  .abertura h1 { font-family: var(--titulo); font-weight: 600; font-size: clamp(2.2rem, 8vw, 4rem); line-height: 1.05; margin: 14px 0 16px; }
+  .abertura h1 em { color: var(--dourado); }
+  .abertura .intro { color: var(--texto-claro-suave); max-width: 34em; font-size: 1.05rem; }
+  .selos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .selos li { border: 1px solid rgba(201,168,106,.45); border-radius: 999px; padding: 4px 13px; font-size: .84rem; }
+
+  /* Colar roteiro */
+  .colar { background: var(--creme-claro); border: 2px dashed var(--dourado); border-radius: 16px; padding: 20px; }
+  .colar p.dica { font-size: .86rem; color: var(--texto-suave); margin: 4px 0 12px; }
+  .colar pre { font: inherit; font-size: .8rem; background: #fff; border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; white-space: pre-wrap; color: var(--texto-suave); }
+  textarea, input[type=text] { width: 100%; font: inherit; font-size: .95rem; color: var(--texto); background: #fff; border: 1px solid rgba(42,26,20,.3); border-radius: 10px; padding: 11px 12px; }
+  textarea { min-height: 110px; resize: vertical; }
+  .colar textarea { min-height: 200px; }
+  .bt-escuro { font-weight: 600; border: 0; border-radius: 999px; padding: 12px 22px; background: var(--marrom); color: var(--creme-claro); margin-top: 10px; }
+  .bt-leve { font-size: .84rem; font-weight: 600; border: 1px dashed var(--dourado-escuro); border-radius: 999px; padding: 8px 16px; background: transparent; color: var(--dourado-escuro); }
+  .ajuda { font-size: .8rem; color: var(--texto-suave); margin-top: 6px; }
+
+  /* A folha */
+  .folha { background: var(--papel); border-radius: 20px; box-shadow: 0 24px 60px -30px rgba(26,16,12,.55); overflow: hidden; margin: -32px auto 40px; }
+  .claquete { height: 30px; background: repeating-linear-gradient(-45deg, var(--vinho) 0 22px, var(--creme-claro) 22px 44px); }
+  .cabeca { background: var(--marrom); color: var(--texto-claro); padding: 20px 22px; display: grid; gap: 16px; }
+  .cabeca h2 { font-family: var(--titulo); font-weight: 600; font-size: 1.7rem; }
+  .cabeca h2 small { font-family: var(--corpo); font-size: .82rem; font-weight: 400; color: var(--dourado); margin-left: 8px; }
+  .dados { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
+  .dados div { border-top: 1px solid rgba(201,168,106,.35); padding-top: 6px; min-width: 0; }
+  .dados span { display: block; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dourado); }
+  .dados strong { display: block; font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+
+  .corpo { padding: 26px 20px 30px; display: grid; gap: 34px; }
+  .titulo-bloco { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .titulo-bloco h3 { font-family: var(--titulo); font-size: 1.3rem; font-weight: 600; }
+  .titulo-bloco .sobre { color: var(--vinho); }
+
+  .vibe { font-family: var(--titulo); font-size: 1.15rem; line-height: 1.5; font-style: italic; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tags span { background: var(--creme); border-radius: 999px; padding: 3px 11px; font-size: .8rem; color: var(--texto-suave); }
+  .mood { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 16px; }
+  .mood figure { margin: 0; position: relative; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--creme); }
+  .mood img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .add-foto { aspect-ratio: 4 / 5; border-radius: 12px; border: 2px dashed var(--dourado); background: var(--creme-claro); color: var(--dourado-escuro); font-size: .84rem; font-weight: 600; display: grid; place-items: center; text-align: center; padding: 10px; }
+
+  .paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .cor { border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; background: #fff; position: relative; }
+  .cor .amostra { display: block; height: 56px; position: relative; }
+  .cor input[type=color] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+  .cor p { font-size: .8rem; padding: 7px 10px; }
+  .cor small { display: block; color: var(--texto-suave); font-size: .7rem; letter-spacing: .04em; }
+  .add-cor { border: 2px dashed var(--dourado); border-radius: 12px; background: var(--creme-claro); color: var(--dourado-escuro); font-weight: 600; font-size: .84rem; min-height: 100px; }
+
+  /* Storyboard */
+  .board { display: grid; gap: 14px; }
+  .quadro { display: grid; grid-template-columns: 104px 1fr; gap: 14px; border: 1px solid var(--linha); border-radius: 14px; padding: 12px; background: #fff; position: relative; }
+  .tela-cel { aspect-ratio: 9 / 16; border-radius: 12px; background: linear-gradient(160deg, var(--creme) 0%, var(--creme-claro) 100%); border: 2px solid var(--marrom); position: relative; overflow: hidden; display: grid; place-items: center; padding: 0; color: var(--texto); align-self: start; }
+  button.tela-cel { cursor: pointer; }
+  .tela-cel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tela-cel .num { font-family: var(--titulo); font-size: 2rem; font-weight: 600; color: var(--vinho); position: relative; }
+  .tela-cel.com-foto .num { position: absolute; top: 6px; left: 6px; font-size: .9rem; width: 24px; height: 24px; line-height: 24px; border-radius: 50%; background: var(--vinho); color: #fff; text-align: center; }
+  .tela-cel .plano { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-size: .62rem; line-height: 1.2; padding: 6px 4px; color: var(--texto-suave); }
+  .tela-cel.com-foto .plano { background: rgba(26,16,12,.7); color: #fff; }
+  .tela-cel .pede { position: absolute; top: 58%; left: 4px; right: 4px; font-size: .64rem; font-weight: 600; color: var(--dourado-escuro); text-align: center; line-height: 1.25; }
+  .quadro-topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 6px; padding-right: 28px; }
+  .quadro-topo .parte { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--vinho); }
+  .quadro-topo .tempo { font-size: .78rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+  .fala { font-family: var(--titulo); font-size: 1.08rem; line-height: 1.42; font-weight: 500; }
+  .ver .fala::before { content: "“"; } .ver .fala::after { content: "”"; }
+  .cena-txt { font-size: .88rem; color: var(--texto-suave); margin-top: 6px; }
+  .na-tela { display: inline-block; margin-top: 8px; font-size: .78rem; font-weight: 600; background: rgba(201,168,106,.25); padding: 2px 8px; border-radius: 6px; }
+  .rotulo-mini { display: block; font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--dourado-escuro); margin-top: 10px; }
+  .foto-acoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .foto-acoes button { font-size: .74rem; border: 1px solid var(--linha); background: var(--creme-claro); border-radius: 999px; padding: 4px 10px; color: var(--texto-suave); }
+  .soltando { outline: 3px dashed var(--vinho) !important; outline-offset: 2px; }
+  .aviso { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; background: var(--marrom-profundo); color: var(--creme-claro); padding: 12px 20px; border-radius: 999px; font-size: .9rem; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  .tirar { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--linha); background: #fff; color: var(--texto-suave); font-size: .9rem; line-height: 1; z-index: 1; }
+  .mood .tirar { top: 6px; right: 6px; }
+
+  /* Campos editáveis */
+  .edit [contenteditable] { border-radius: 6px; box-shadow: inset 0 -1px 0 rgba(138,106,47,.35); padding: 1px 4px; margin: -1px -4px; min-width: 2em; display: inline-block; }
+  .edit p[contenteditable], .edit h1[contenteditable], .edit strong[contenteditable] { display: block; }
+  .edit [contenteditable]:hover { background: rgba(201,168,106,.12); }
+  [contenteditable]:empty::before { content: attr(data-ph); color: rgba(91,70,59,.5); font-style: italic; }
+  .cabeca [contenteditable]:empty::before, .abertura [contenteditable]:empty::before { color: rgba(241,230,207,.45); }
+
+  .duas { display: grid; gap: 24px; }
+  .lista { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .lista li { display: flex; gap: 10px; font-size: .92rem; }
+  .lista li::before { content: ""; flex: 0 0 16px; height: 16px; margin-top: 3px; border: 1.5px solid var(--dourado-escuro); border-radius: 4px; }
+  .entrega li::before { content: "✦"; border: 0; color: var(--dourado-escuro); height: auto; margin-top: 0; }
+
+  .look-cenario { display: grid; gap: 10px 24px; margin-top: 16px; }
+  .look-cenario p { font-size: .92rem; }
+  .links-ref { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .links-ref a { display: inline-block; font-size: .84rem; font-weight: 600; color: var(--vinho); background: var(--creme); border-radius: 999px; padding: 5px 12px; text-decoration: none; }
+  .regras { display: grid; gap: 14px; }
+  .regra { border-radius: 14px; padding: 16px 18px; background: #fff; border: 1px solid var(--linha); }
+  .regra h4 { margin: 0 0 10px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+  .regra.sim h4 { color: #2f6b3a; } .regra.nao h4 { color: var(--vinho); }
+  .regra.sim .lista li::before { content: "✓"; border: 0; color: #2f6b3a; font-weight: 700; height: auto; margin-top: 0; }
+  .regra.nao .lista li::before { content: "✕"; border: 0; color: var(--vinho); font-weight: 700; height: auto; margin-top: 0; }
+  .quadro.gancho-q { grid-template-columns: 1fr !important; }
+  .parte-g { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--vinho); margin-bottom: 6px; padding-right: 30px; }
+  .extras li::before { content: "＋"; border: 0; color: var(--dourado-escuro); height: auto; margin-top: 0; font-size: .8rem; }
+  .perguntas { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: .95rem; }
+  .perguntas li::marker { color: var(--vinho); font-weight: 600; }
+  .marcar { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; cursor: pointer; }
+  .marcar input { width: 18px; height: 18px; accent-color: var(--vinho); }
+  @media (min-width: 720px) { .regras, .look-cenario { grid-template-columns: 1fr 1fr; } }
+  .desligado h3 { opacity: .5; }
+  .chave { margin-bottom: 10px; font-size: .84rem; }
+  .modo-marca .barra, .modo-marca .rodape-pagina { display: none; }
+  .carregando { text-align: center; padding: 80px 20px; color: var(--texto-suave); }
+  .aprovar { background: var(--creme-claro); border-radius: 18px; padding: 22px; }
+  .cartao-resposta { display: grid; gap: 18px; margin-top: 14px; }
+  .cartao-resposta textarea { min-height: 64px; }
+  .rotulo-r { display: block; font-weight: 600; margin-bottom: 8px; font-size: .95rem; }
+  .pergunta-r { display: block; font-size: .9rem; color: var(--texto-suave); margin: 10px 0 6px; }
+  .opcional { font-weight: 400; color: var(--texto-suave); font-size: .85rem; }
+  .decisao { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .decisao button { font-weight: 600; min-height: 52px; border-radius: 12px; background: #fff; border: 2px solid; }
+  .bt-aprovar { color: #2f7a52; border-color: #2f7a52 !important; }
+  .bt-reprovar { color: var(--vinho); border-color: var(--vinho) !important; }
+  .bt-aprovar[aria-pressed="true"] { background: #2f7a52; color: #fff; }
+  .bt-reprovar[aria-pressed="true"] { background: var(--vinho); color: #fff; }
+  .bt-enviar { font-weight: 600; min-height: 52px; border: 0; border-radius: 999px; background: var(--marrom); color: var(--creme-claro); }
+  .bt-enviar:disabled { opacity: .55; cursor: not-allowed; }
+  .aviso-erro { color: var(--vinho); font-size: .9rem; font-weight: 500; margin: 0; }
+  .aviso-erro:empty { display: none; }
+  .pote { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .obrigada { padding: 18px 0 4px; } .obrigada h3 { font-family: var(--titulo); font-size: 1.4rem; margin-bottom: 6px; } .obrigada p { color: var(--texto-suave); }
+  .resposta-marca { border-radius: 14px; padding: 14px 16px; background: var(--creme-claro); border: 1px solid var(--linha); font-size: .92rem; }
+  .resposta-marca:empty { display: none; }
+  .resposta-marca.aprovada { background: #e8f3ec; border-color: #2f7a52; } .resposta-marca.reprovada { background: #f8e8ea; border-color: var(--vinho); }
+  .resposta-marca ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+  .janela { border: 0; border-radius: 18px; padding: 24px; width: min(92vw, 440px); background: var(--papel); color: var(--texto); }
+  .janela::backdrop { background: rgba(26,16,12,.6); }
+  .janela h3 { font-family: var(--titulo); font-size: 1.3rem; margin-bottom: 6px; }
+  .janela label { display: block; font-weight: 600; font-size: .88rem; margin-top: 12px; }
+  .janela input { display: block; width: 100%; margin-top: 6px; font: inherit; padding: 10px 12px; border: 1px solid rgba(42,26,20,.3); border-radius: 10px; }
+  .janela-botoes { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 16px; }
+  .janela .bt-escuro { margin-top: 0; text-decoration: none; display: inline-flex; align-items: center; }
+  @media print { .aprovar, .resposta-marca { display: none !important; } }
+  .assinatura { border-top: 1px solid var(--linha); padding: 18px 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: .82rem; color: var(--texto-suave); }
+  .assinatura b { font-family: var(--titulo); font-size: 1rem; color: var(--texto); }
+  .rodape-pagina { text-align: center; font-size: .8rem; color: var(--texto-suave); padding: 0 20px 48px; }
+
+  @media (min-width: 720px) {
+    .cabeca { grid-template-columns: 1fr auto; align-items: end; padding: 24px 34px; }
+    .dados { grid-template-columns: repeat(4, auto); }
+    .corpo { padding: 36px 34px 40px; }
+    .quadro { grid-template-columns: 130px 1fr; padding: 16px 18px; gap: 18px; }
+    .duas { grid-template-columns: 1fr 1fr; }
+    .assinatura { padding: 18px 34px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .barra, .abertura, .rodape-pagina { display: none !important; }
+    .folha { margin: 0; box-shadow: none; border-radius: 0; }
+    .quadro, .cor, .mood figure { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="barra" aria-label="Ferramentas da ficha">
+  <div class="caixa">
+    <select id="escolher" aria-label="Escolher ficha"></select>
+    <button class="bt" id="nova" type="button">+ Nova ficha</button>
+    <button class="bt" id="apagar" type="button">Apagar</button>
+    <span class="esp"></span>
+    <span class="salvo" id="salvo" aria-live="polite"></span>
+    <button class="bt" id="modo" type="button"></button>
+    <button class="bt" id="link" type="button">Link para a marca</button>
+    <button class="bt cheio" id="pdf" type="button">Salvar em PDF</button>
+  </div>
+</nav>
+
+<div id="pagina"></div>
+
+<p class="rodape-pagina" id="rodapePagina">As fichas ficam guardadas neste navegador. Para a marca ver e aprovar, use "Link para a marca".</p>
+
+<dialog class="janela" id="janelaEntrar" aria-labelledby="entrarTitulo">
+  <form id="formEntrar">
+    <h3 id="entrarTitulo">Entre para gerar o link</h3>
+    <p class="ajuda">É o mesmo e-mail e senha do seu painel. Só precisa fazer isso uma vez neste navegador.</p>
+    <label>E-mail<input type="email" id="entrarEmail" autocomplete="email" required></label>
+    <label>Senha<input type="password" id="entrarSenha" autocomplete="current-password" required></label>
+    <p class="aviso-erro" id="entrarAviso" role="alert"></p>
+    <div class="janela-botoes"><button type="button" class="bt-leve" id="entrarCancelar">Cancelar</button><button type="submit" class="bt-escuro" id="entrarBotao">Entrar</button></div>
+  </form>
+</dialog>
+
+<dialog class="janela" id="janelaLink" aria-labelledby="linkTitulo">
+  <h3 id="linkTitulo">Link pronto para a marca</h3>
+  <p class="ajuda">A marca abre, vê a ficha e aprova ou pede ajustes. A resposta chega no seu e-mail e aparece aqui na ficha.</p>
+  <input type="text" id="linkTexto" readonly aria-label="Link da ficha">
+  <div class="janela-botoes">
+    <button type="button" class="bt-leve" id="linkCopiar">Copiar link</button>
+    <a class="bt-escuro" id="linkWhats" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+  </div>
+  <p class="ajuda">Mudou alguma coisa depois? Toque de novo em "Link para a marca": o link continua o mesmo e a marca vê a versão nova.</p>
+  <div class="janela-botoes"><button type="button" class="bt-leve" id="linkFechar">Fechar</button></div>
+</dialog>
+
+<input type="file" id="arquivo" accept="image/*" hidden>
+
+<script>
+(function () {
+  /* ---------- Exemplo que aparece na primeira vez ---------- */
+  const EXEMPLO = {
+    marca: "Rejuv", produto: "Prime Skin Blend", formato: "React · Reels e anúncio 9:16", duracao: "Até 45s", data: "Dezembro de 2026",
+    titulo: "A dor primeiro, o ativo que resolve depois",
+    vibe: "Manhã de quem treina e se cuida. Luz natural, casa clean, roupa de treino. Tom de conversa entre amigas: eu conto uma verdade minha e o produto entra como a resposta, sem cara de propaganda.",
+    referencias: ["Luz da manhã", "Casa clean", "Roupa de treino", "Fala olhando na lente", "Texto na tela"],
+    mood: [],
+    cores: [
+      { hex: "#f3e4d4", nome: "Nude da pele" }, { hex: "#fbf7f0", nome: "Branco quente" },
+      { hex: "#9b2c3f", nome: "Frutas vermelhas" }, { hex: "#7d8452", nome: "Verde oliva" }, { hex: "#c9a86a", nome: "Dourado da manhã" }
+    ],
+    cenas: [
+      { parte: "Gancho", tempo: "0 a 9s", plano: "Tela dividida", fala: "Escuta o que o Dr. Jardis Volpe fala sobre a pele depois dos 30.", cena: "Em cima, o vídeo do médico. Embaixo, eu em silêncio, ouvindo com atenção.", tela: "a frase-chave do corte", foto: "" },
+      { parte: "Identificação", tempo: "9 a 18s", plano: "Close, perto da lente", fala: "Eu comecei a academia com 29 anos. Hoje, com 32 e uns 12 quilos a menos, percebi que a pele ficou mais flácida.", cena: "Pauso o vídeo. Voz baixa, como quem conta um segredo. Passo a mão no contorno do rosto.", tela: "29 anos · academia · pele mais flácida", foto: "" },
+      { parte: "Produto", tempo: "18 a 33s", plano: "Plano médio", fala: "O Prime Skin Blend foi feito pra isso: Verisol e silício orgânico pra firmeza, oliva pro viço, hialurônico pra hidratação.", cena: "De roupa de treino num canto clean. Conto os ativos nos dedos, um de cada vez. Entra a imagem do pote.", tela: "Flacidez → Verisol 5 g + silício orgânico", foto: "" },
+      { parte: "Desejo", tempo: "33 a 39s", plano: "Detalhe", fala: "Tudo isso em 1 scoop por dia.", cena: "Vídeos do banco da Rejuv: o scoop, o copo na luz da manhã, o pote ao fundo.", tela: "1 scoop por dia · zero açúcar · zero lactose", foto: "" },
+      { parte: "Chamada", tempo: "39 a 45s", plano: "Plano americano", fala: "Na academia eu aprendi: resultado é constância. Tá em pré-venda no site da Rejuv. Garanta o seu.", cena: "Saindo para treinar: amarro o tênis, pego a garrafa. Paro na porta, olho firme e aponto para baixo.", tela: "pré-venda no site da Rejuv", foto: "" }
+    ],
+    look: "Roupa de treino lisa, em tom neutro, sem logo grande.",
+    cenario: "Canto clean da sala, perto da janela. A chamada final é na porta de casa, saindo para treinar.",
+    links: [],
+    regras: {
+      sim: ["Citar Verisol 5 g e silício orgânico", "Dizer que está em pré-venda no site da Rejuv", "Falar em uso contínuo, sem prometer resultado"],
+      nao: ["Fala de uso pessoal, como \"eu tomo\"", "Mostrar antes e depois"]
+    },
+    ganchos: [
+      { nome: "Gancho B · o espelho", fala: "Você se cuida e mesmo assim sente a pele mais cansada no espelho? O Dr. Jardis Volpe explica por quê.", cena: "De frente para o espelho, tocando o rosto devagar. Me viro para a câmera e aponto para o vídeo dele.", tela: "PELE CANSADA MESMO SE CUIDANDO?" },
+      { nome: "Gancho C · o creme que parou", fala: "Seu creme parou de fazer efeito? Talvez a firmeza que falta venha de dentro. Escuta o Dr. Jardis Volpe.", cena: "Balanço a cabeça como quem diz \"eu sei\" e aponto para o vídeo dele. Sem produto na mão.", tela: "O CREME PAROU DE FAZER EFEITO?" }
+    ],
+    checklist: ["Celular limpo, câmera traseira, 4K 30 fps", "Luz natural de frente, janela aberta", "Fundo sem bagunça e sem outras marcas", "Gravar os 3 ganchos com o mesmo look e no mesmo canto"],
+    extras: ["Scoop entrando no copo", "Copo na luz da manhã", "Pote na bancada, de perto", "Mãos amarrando o tênis"],
+    perguntas: ["Posso usar o vídeo do Dr. Jardis no react? Conseguem me mandar o trecho em boa qualidade?", "Qual gancho vocês preferem, ou gravo os 3 para testar?", "Podem me mandar imagens e vídeos do banco de vocês (pote, scoop e kits)?"],
+    entrega: ["1 vídeo editado, 9:16, até 45s", "3 opções de gancho para testar", "Legenda e texto na tela"],
+    mostrarEntrega: false,
+    mostrar: { checklist: true, extras: true, perguntas: true },
+    roteiro: ""
+  };
+
+  const NOVA = () => ({
+    marca: "", produto: "", formato: "Reels 9:16", duracao: "", data: hoje(), titulo: "", vibe: "", referencias: [], mood: [],
+    cores: [], cenas: [],
+    look: "", cenario: "", links: [], regras: { sim: [], nao: [] }, ganchos: [],
+    checklist: ["Celular limpo, câmera traseira", "Luz natural de frente", "Fundo sem bagunça e sem outras marcas"],
+    extras: [],
+    perguntas: ["Qual gancho vocês preferem, ou gravo todos para testar?", "Podem me mandar imagens e vídeos do banco de vocês?"],
+    entrega: ["1 vídeo editado, 9:16", "Legenda e texto na tela"],
+    mostrarEntrega: false,
+    mostrar: { checklist: true, extras: false, perguntas: true },
+    roteiro: ""
+  });
+
+  // Fichas antigas ganham os campos novos sem perder nada
+  function completar(f) {
+    const base = NOVA();
+    ["look", "cenario"].forEach((k) => { if (f[k] == null) f[k] = ""; });
+    ["links", "ganchos", "extras", "perguntas", "referencias", "mood", "cores", "cenas", "checklist", "entrega"].forEach((k) => { if (!Array.isArray(f[k])) f[k] = k === "perguntas" ? base.perguntas : []; });
+    if (!f.regras) f.regras = { sim: [], nao: [] };
+    if (f.mostrarEntrega == null) f.mostrarEntrega = false;
+    if (!f.mostrar) f.mostrar = { checklist: true, extras: true, perguntas: true };
+    return f;
+  }
+
+  function hoje() {
+    const m = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+    const d = new Date(); const t = m[d.getMonth()] + " de " + d.getFullYear();
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
+  /* ---------- Guardar no navegador ---------- */
+  const CHAVE = "fichas-gravacao-v1";
+  let banco;
+  try { banco = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) { banco = null; }
+  if (!banco || !banco.lista || !banco.lista.length) {
+    const id = "f" + Date.now();
+    banco = { atual: id, modo: "edit", lista: [Object.assign({ id }, EXEMPLO)] };
+  }
+  banco.lista.forEach(completar);
+  // A ficha de exemplo salva antes ganha os exemplos das partes novas (só onde estiver vazio)
+  banco.lista.filter((f) => f.marca === "Rejuv" && f.produto === "Prime Skin Blend").forEach((f) => {
+    ["look", "cenario"].forEach((k) => { if (!f[k]) f[k] = EXEMPLO[k]; });
+    ["ganchos", "extras"].forEach((k) => { if (!f[k].length) f[k] = JSON.parse(JSON.stringify(EXEMPLO[k])); });
+    if (!f.regras.sim.length && !f.regras.nao.length) f.regras = JSON.parse(JSON.stringify(EXEMPLO.regras));
+    if (f.perguntas.join() === NOVA().perguntas.join()) f.perguntas = EXEMPLO.perguntas.slice();
+  });
+  /* ---------- Modo marca: quem abre pelo link só vê e responde ---------- */
+  const SUPA_URL = "https://bquukmknxikfbkgqyxxh.supabase.co";
+  const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJxdXVrbWtueGlrZmJrZ3F5eHhoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3NjM3MTcsImV4cCI6MjEwNzMzOTcxN30.1TJ0aFr7ednSGJ886ZUcNGdjA69-tVhWOFoOxObQN-k";
+  const EMAIL_RESPOSTA = "contato@deboradominique.com";
+  const idLink = new URLSearchParams(location.search).get("f");
+  const modoMarca = !!idLink;
+  let fichaMarca = null;
+  async function rpc(nome, corpo) {
+    const r = await fetch(SUPA_URL + "/rest/v1/rpc/" + nome, {
+      method: "POST",
+      headers: { apikey: SUPA_KEY, Authorization: "Bearer " + SUPA_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(corpo)
+    });
+    if (!r.ok) throw new Error("rpc " + r.status);
+    return r.json();
+  }
+
+  const F = () => modoMarca ? fichaMarca : (banco.lista.find((f) => f.id === banco.atual) || banco.lista[0]);
+  let tempoSalvo;
+  function salvar() {
+    if (modoMarca) return;
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(banco));
+      $("salvo").textContent = "Salvo ✓";
+      clearTimeout(tempoSalvo); tempoSalvo = setTimeout(() => { $("salvo").textContent = ""; }, 1800);
+    } catch (e) {
+      alert("A memória deste navegador encheu. Apague fichas antigas ou algumas fotos e tente de novo.");
+    }
+  }
+
+  /* ---------- Ajudantes ---------- */
+  const $ = (id) => document.getElementById(id);
+  function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  const editando = () => !modoMarca && banco.modo === "edit";
+
+  // Campo de texto: editável no modo edição, texto simples no modo ver
+  function campo(tag, cls, obj, chave, ph, aoMudar) {
+    const e = el(tag, cls);
+    if (editando()) {
+      e.contentEditable = "plaintext-only";
+      if (e.contentEditable !== "plaintext-only") e.contentEditable = "true";
+      e.dataset.ph = ph || "";
+      e.textContent = obj[chave] || "";
+      e.addEventListener("input", () => { obj[chave] = e.innerText.trim(); salvar(); if (aoMudar) aoMudar(); });
+      e.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && tag !== "p") { ev.preventDefault(); e.blur(); } });
+    } else {
+      e.textContent = obj[chave] || "";
+    }
+    return e;
+  }
+  function areaLista(obj, chave, ph) {
+    const t = el("textarea"); t.placeholder = ph; t.value = (obj[chave] || []).join("\n");
+    t.addEventListener("input", () => { obj[chave] = t.value.split("\n").map((s) => s.trim()).filter(Boolean); salvar(); });
+    const w = el("div"); w.append(t, el("p", "ajuda", "Um item por linha.")); return w;
+  }
+  function bloco(num, titulo) {
+    const s = el("section"); const c = el("div", "titulo-bloco");
+    c.append(el("p", "sobre", num), el("h3", null, titulo)); s.append(c); return s;
+  }
+
+  /* ---------- Foto: escolher, diminuir e guardar ---------- */
+  let destinoFoto = null;
+  function pedirFoto(cb) { destinoFoto = cb; $("arquivo").value = ""; $("arquivo").click(); }
+  $("arquivo").addEventListener("change", () => {
+    const arq = $("arquivo").files[0]; if (!arq || !destinoFoto) return;
+    const cb = destinoFoto; destinoFoto = null; reduzir(arq, cb);
+  });
+  // Diminui a imagem para caber na memória do navegador
+  function reduzir(arq, cb) {
+    const url = URL.createObjectURL(arq); const img = new Image();
+    img.onload = () => {
+      const max = 560; const esc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * esc); c.height = Math.round(img.height * esc);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); cb(c.toDataURL("image/jpeg", 0.72));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); alert("Não consegui abrir essa imagem. Tente uma em JPG ou PNG."); };
+    img.src = url;
+  }
+  const ehLink = (t) => /^https?:\/\/\S+$/i.test(t);
+  // Colar imagem copiada de um site (ou o link dela)
+  let alvoColar = null;
+  async function colarImagem(cb) {
+    try {
+      const itens = await navigator.clipboard.read();
+      for (const it of itens) {
+        const tipo = it.types.find((t) => t.startsWith("image/"));
+        if (tipo) { reduzir(await it.getType(tipo), cb); return; }
+        if (it.types.includes("text/plain")) {
+          const t = (await (await it.getType("text/plain")).text()).trim();
+          if (ehLink(t)) { cb(t); return; }
+        }
+      }
+      alert("Não achei imagem copiada. No site, clique com o botão direito na imagem e escolha \"Copiar imagem\". No celular, segure o dedo na imagem e toque em Copiar.");
+    } catch (e) {
+      alvoColar = cb; aviso("Agora aperte Cmd+V para colar a imagem");
+    }
+  }
+  document.addEventListener("paste", (e) => {
+    if (!alvoColar) return;
+    const cb = alvoColar; alvoColar = null; e.preventDefault();
+    const arq = [...(e.clipboardData.files || [])].find((f) => f.type.startsWith("image/"));
+    if (arq) return reduzir(arq, cb);
+    const t = (e.clipboardData.getData("text/plain") || "").trim();
+    if (ehLink(t)) cb(t); else alert("Não achei imagem copiada.");
+  });
+  function pedirLink(cb) {
+    const t = (prompt("Cole o link da imagem (clique com o botão direito na imagem e escolha \"Copiar endereço da imagem\"):") || "").trim();
+    if (!t) return; if (ehLink(t)) cb(t); else alert("Isso não parece um link de imagem.");
+  }
+  // Arrastar imagem de outra aba ou do computador
+  function aceitarSoltar(alvo, cb) {
+    alvo.addEventListener("dragover", (e) => { e.preventDefault(); alvo.classList.add("soltando"); });
+    alvo.addEventListener("dragleave", () => alvo.classList.remove("soltando"));
+    alvo.addEventListener("drop", (e) => {
+      e.preventDefault(); alvo.classList.remove("soltando");
+      const arq = [...e.dataTransfer.files].find((f) => f.type.startsWith("image/"));
+      if (arq) return reduzir(arq, cb);
+      const u = (e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain") || "").split("\n")[0].trim();
+      if (ehLink(u)) cb(u);
+    });
+  }
+  function botoesImagem(cb, temFoto, tirar) {
+    const fa = el("div", "foto-acoes");
+    const mk = (t, f) => { const b = el("button", null, t); b.type = "button"; b.onclick = f; fa.append(b); };
+    mk(temFoto ? "Trocar foto" : "Escolher foto", () => pedirFoto(cb));
+    mk("Colar da internet", () => colarImagem(cb));
+    mk("Link da imagem", () => pedirLink(cb));
+    if (temFoto) mk("Tirar foto", tirar);
+    return fa;
+  }
+  function imagem(src, alt) {
+    const im = el("img"); im.src = src; im.alt = alt; im.referrerPolicy = "no-referrer";
+    im.onerror = () => im.replaceWith(el("span", "pede", "A imagem não abriu. Copie a imagem em vez do link."));
+    return im;
+  }
+  let tempoAviso;
+  function aviso(t) {
+    let a = $("aviso"); if (!a) { a = el("div", "aviso"); a.id = "aviso"; a.setAttribute("role", "status"); document.body.append(a); }
+    a.textContent = t; a.hidden = false; clearTimeout(tempoAviso); tempoAviso = setTimeout(() => { a.hidden = true; alvoColar = null; }, 9000);
+  }
+
+  /* ---------- Ler o roteiro colado ---------- */
+  const sem = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const PARTE = /^(gancho|hook|abertura|identifica\w*|dor|problema|conflito|contexto|historia|produto|solu\w*|apresenta\w*|beneficio\w*|demonstra\w*|prova\w*|desejo|transforma\w*|resultado\w*|oferta|chamada.*|cta|call to action|fechamento|final|encerramento|(cena|take|parte|bloco|momento)\s*\d*\w?)\b/;
+  const CHAVES = {
+    fala: ["fala", "falas", "texto", "voz", "locucao", "narracao", "eu falo", "roteiro", "audio"],
+    cena: ["cena", "acao", "direcao", "gravacao", "visual", "imagem", "o que mostrar", "mostrar", "obs", "observacao"],
+    plano: ["plano", "enquadramento", "camera", "angulo"],
+    tela: ["na tela", "texto na tela", "lettering", "legenda", "letreiro", "tela", "escrito"],
+    tempo: ["tempo", "minutagem"]
+  };
+  const META = { marca: "marca", produto: "produto", formato: "formato", duracao: "duracao", "duracao total": "duracao", data: "data" };
+  const TEMPO = /\(?\s*(\d{1,3})\s*(?:s|seg)?\s*(?:a|-|–|ate|ao)\s*(\d{1,3})\s*(?:s|seg|segundos)\s*\)?/i;
+
+  function tipoChave(k) { for (const t in CHAVES) if (CHAVES[t].includes(k)) return t; return null; }
+  function ehCabecalho(l) {
+    const limpo = l.replace(TEMPO, "").replace(/[:\-–·|]+\s*$/, "").trim();
+    if (!limpo || limpo.length > 42 || /[.!?"“”]$/.test(limpo)) return false;
+    if (PARTE.test(sem(limpo))) return true;
+    return /[A-ZÀ-Ú]/.test(limpo) && limpo === limpo.toUpperCase() && limpo.length > 2;
+  }
+  function nomeParte(l) {
+    let s = l.replace(TEMPO, "").replace(/[:\-–·|()\[\]]+\s*$/, "").replace(/^[\s:\-–·|]+/, "").trim();
+    s = s.toLowerCase(); if (/^(cta|ugc|hook)\b/.test(s)) return s.replace(/^(cta|ugc|hook)/, (x) => x.toUpperCase());
+    s = s.replace(/ ([a-z])$/, (_, l) => " " + l.toUpperCase());
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function tempoDe(l) { const m = sem(l).match(TEMPO); return m ? m[1] + " a " + m[2] + "s" : ""; }
+  function juntar(a, b) { return a ? a + " " + b : b; }
+
+  function lerRoteiro(texto) {
+    const linhas = texto.replace(/\r/g, "").split("\n").map((l) => l.replace(/^\s*(?:[-•*✦▪·]+|\d{1,2}[.)])\s*/, "").trim());
+    const temCab = linhas.some((l) => { const m = l.match(/^([^:]{2,30}):\s*(.*)$/); if (m && META[sem(m[1])]) return false; return ehCabecalho(m && !m[2] ? m[1] : l) || (m && PARTE.test(sem(m[1])) && !tipoChave(sem(m[1]))); });
+    const umBloco = !/\n\s*\n/.test(texto.trim());
+    const info = {}; const cenas = []; let atual = null; let quebra = false;
+    const nova = (parte, tempo) => { atual = { parte: parte || "", tempo: tempo || "", plano: "", fala: "", cena: "", tela: "", foto: "" }; cenas.push(atual); quebra = false; };
+    const conteudo = (l) => {
+      if (!atual || (!temCab && (quebra || umBloco))) nova("", "");
+      const t = tempoDe(l); if (t && !atual.tempo) { atual.tempo = t; l = l.replace(TEMPO, "").trim(); }
+      let resto = l;
+      resto = resto.replace(/["“]([^"”]+)["”]/g, (_, f) => { atual.fala = juntar(atual.fala, f.trim()); return " "; });
+      resto = resto.replace(/[(\[]([^)\]]+)[)\]]/g, (_, c) => { atual.cena = juntar(atual.cena, c.trim()); return " "; });
+      resto = resto.replace(/\s+/g, " ").trim();
+      if (resto && /[a-zà-ú0-9]/i.test(resto)) {
+        // Frase que começa com verbo no infinitivo (mostrar, aplicar, falar...) é ação, não fala
+        const primeira = sem(resto.split(/\s+/)[0]).replace(/[^a-z]/g, "");
+        if (/^(?!por$)[a-z]{3,}(ar|er|ir|or)$/.test(primeira) || /^(chamada|close|detalhe|plano|corte|transicao|broll|tela|takes?|mostra|cena)$/.test(primeira)) atual.cena = juntar(atual.cena, resto);
+        else atual.fala = juntar(atual.fala, resto);
+      }
+    };
+    for (const l of linhas) {
+      if (!l) { quebra = true; continue; }
+      const m = l.match(/^([^:]{2,30}):\s*(.*)$/);
+      if (m) {
+        const k = sem(m[1]); const v = m[2].trim();
+        if (META[k] && !atual) { info[META[k]] = v; continue; }
+        const t = tipoChave(k);
+        if (t) {
+          if (!atual || (!temCab && quebra)) nova("", "");
+          quebra = false;
+          if (t === "tempo") atual.tempo = tempoDe(v) || v;
+          else if (t === "fala") atual.fala = juntar(atual.fala, v.replace(/^["“]|["”]$/g, ""));
+          else atual[t] = juntar(atual[t], v);
+          continue;
+        }
+        if (PARTE.test(k) || ehCabecalho(m[1])) { nova(nomeParte(m[1]), tempoDe(m[1]) || tempoDe(v)); if (v) conteudo(v); continue; }
+      }
+      if (temCab && ehCabecalho(l)) { nova(nomeParte(l), tempoDe(l)); continue; }
+      if (temCab && !atual && !info.titulo && l.length < 60 && !/[.!?]$/.test(l)) { info.titulo = l; continue; }
+      conteudo(l); quebra = false;
+    }
+    cenas.forEach((c, i) => { if (!c.parte) c.parte = "Take " + (i + 1); });
+    // Do segundo gancho em diante, vira "Ganchos para testar"
+    const ehGancho = (c) => /^(gancho|hook)/.test(sem(c.parte));
+    const extras = cenas.filter(ehGancho).slice(1);
+    const ganchos = extras.map((c) => ({ nome: c.parte, fala: c.fala, cena: c.cena, tela: c.tela }));
+    const lista = cenas.filter((c) => !extras.includes(c));
+    return { info, ganchos, cenas: lista.filter((c) => c.fala || c.cena || c.tela || c.parte) };
+  }
+
+  /* ---------- Desenhar a página ---------- */
+  function desenhar() {
+    const f = F(); const ed = editando();
+    const pag = $("pagina"); pag.innerHTML = ""; pag.className = ed ? "edit" : "ver";
+    document.title = "Ficha de gravação" + (f.produto ? " · " + f.produto : "") + " | Débora Dominique";
+    $("modo").textContent = ed ? "Ver como a marca vê" : "Editar";
+
+    // seletor de fichas
+    const sel = $("escolher"); sel.innerHTML = "";
+    banco.lista.forEach((x) => { const o = el("option", null, [x.marca, x.produto].filter(Boolean).join(" · ") || "Ficha sem nome"); o.value = x.id; o.selected = x.id === f.id; sel.append(o); });
+
+    // abertura
+    const ab = el("header", "abertura"); const cx = el("div", "caixa");
+    const sobre = el("p", "sobre"); const atualizaSobre = () => { sobre.textContent = ["Ficha de gravação", f.marca, f.produto].filter(Boolean).join(" · "); };
+    atualizaSobre();
+    let h1;
+    if (ed) h1 = campo("h1", null, f, "titulo", "Uma frase que resume a ideia do vídeo");
+    else {
+      h1 = el("h1"); const p = (f.titulo || [f.marca, f.produto].filter(Boolean).join(", ") || "Ficha de gravação").split(",");
+      h1.textContent = p[0] + (p.length > 1 ? "," : ""); if (p.length > 1) h1.append(" ", el("em", null, p.slice(1).join(",").trim()));
+    }
+    const selos = el("ul", "selos");
+    [f.formato, f.duracao, f.cenas.length ? f.cenas.length + (f.cenas.length === 1 ? " take" : " takes") : ""].filter(Boolean).forEach((t) => selos.append(el("li", null, t)));
+    cx.append(sobre, h1, el("p", "intro", "Roteiro, storyboard e mood do vídeo numa página só. Assim a gente vê junto, antes de gravar, como cada cena vai ficar."), selos);
+    ab.append(cx); pag.append(ab);
+
+    // folha
+    const main = el("main", "caixa"); const folha = el("article", "folha");
+    folha.append(el("div", "claquete"));
+    const cab = el("div", "cabeca"); const h2 = el("h2", null, "Ficha de gravação "); h2.append(el("small", null, "por Débora Dominique"));
+    const dados = el("div", "dados");
+    [["Marca", "marca", "Nome da marca"], ["Produto", "produto", "Produto"], ["Formato", "formato", "Reels 9:16"], ["Duração", "duracao", "Até 30s"]].forEach(([r, k, ph]) => {
+      if (!ed && !f[k]) return;
+      const d = el("div"); d.append(el("span", null, r), campo("strong", null, f, k, ph, () => { atualizaSobre(); }));
+      dados.append(d);
+    });
+    cab.append(h2, dados); folha.append(cab);
+
+    const corpo = el("div", "corpo");
+
+    // colar roteiro
+    if (ed) {
+      const s = el("section", "colar");
+      s.append(el("h3", null, "Cole o roteiro aqui"));
+      s.append(el("p", "dica", "Escreva do seu jeito. Cada parte do vídeo vira um take. Para ficar ainda mais certinho, use nomes como Gancho, Fala, Cena e Na tela:"));
+      s.append(el("pre", null, "GANCHO (0 a 3s)\nFala: \"Você também faz isso?\"\nCena: eu na frente do espelho\nNa tela: VOCÊ TAMBÉM?\n\nPRODUTO (3 a 15s)\n\"Esse aqui mudou minha rotina.\" (mostro a embalagem de perto)"));
+      const t = el("textarea"); t.placeholder = "Cole ou escreva o roteiro..."; t.value = f.roteiro || "";
+      t.addEventListener("input", () => { f.roteiro = t.value; salvar(); });
+      const b = el("button", "bt-escuro", "Montar ficha com este roteiro"); b.type = "button";
+      b.addEventListener("click", () => {
+        if (!t.value.trim()) { t.focus(); return; }
+        const r = lerRoteiro(t.value);
+        if (!r.cenas.length) { alert("Não encontrei os takes. Tente separar cada parte com uma linha em branco."); return; }
+        if (f.cenas.some((c) => c.fala || c.cena) && !confirm("Isso troca os takes que já estão na ficha. As fotos continuam, na mesma ordem. Continuar?")) return;
+        r.cenas.forEach((c, i) => { if (f.cenas[i] && f.cenas[i].foto) c.foto = f.cenas[i].foto; });
+        f.cenas = r.cenas; if (r.ganchos.length) f.ganchos = r.ganchos; Object.keys(r.info).forEach((k) => { if (r.info[k]) f[k] = r.info[k]; });
+        salvar(); desenhar();
+        document.getElementById("storyboard").scrollIntoView({ behavior: "smooth" });
+      });
+      s.append(t, b); corpo.append(s);
+    }
+
+    let contador = 0; const num = () => String(++contador).padStart(2, "0");
+
+    // 01 vibe + mood
+    if (ed || f.vibe || f.referencias.length || f.mood.length || f.look || f.cenario || f.links.length) {
+      const s = bloco(num(), "A vibe");
+      s.append(campo("p", "vibe", f, "vibe", "Como o vídeo deve parecer: luz, lugar, roupa, tom de voz..."));
+      if (ed) {
+        const inp = el("input"); inp.type = "text"; inp.placeholder = "Referências separadas por vírgula: luz da manhã, casa clean..."; inp.value = f.referencias.join(", "); inp.style.marginTop = "14px";
+        inp.addEventListener("input", () => { f.referencias = inp.value.split(",").map((x) => x.trim()).filter(Boolean); salvar(); });
+        s.append(inp);
+      } else if (f.referencias.length) { const tg = el("div", "tags"); f.referencias.forEach((x) => tg.append(el("span", null, x))); s.append(tg); }
+      // Look e cenário
+      if (ed || f.look || f.cenario) {
+        const lc = el("div", "look-cenario");
+        [["Look", "look", "O que eu vou vestir"], ["Cenário", "cenario", "Onde eu vou gravar"]].forEach(([r, k, ph]) => {
+          if (!ed && !f[k]) return;
+          const d = el("div"); d.append(el("span", "rotulo-mini", r), campo("p", null, f, k, ph)); lc.append(d);
+        });
+        s.append(lc);
+      }
+      const mood = el("div", "mood");
+      f.mood.forEach((src, i) => {
+        const fig = el("figure"); fig.append(imagem(src, "Referência de mood " + (i + 1)));
+        if (ed) { const x = el("button", "tirar", "✕"); x.type = "button"; x.setAttribute("aria-label", "Tirar foto"); x.onclick = () => { f.mood.splice(i, 1); salvar(); desenhar(); }; fig.append(x); }
+        mood.append(fig);
+      });
+      const poeMood = (d) => { f.mood.push(d); salvar(); desenhar(); };
+      if (ed && f.mood.length < 8) { const a = el("button", "add-foto", "+ Foto de referência"); a.type = "button"; a.onclick = () => pedirFoto(poeMood); aceitarSoltar(a, poeMood); mood.append(a); }
+      if (mood.children.length) s.append(mood);
+      if (ed && f.mood.length < 8) { s.append(botoesImagem(poeMood, false)); s.append(el("p", "ajuda", "Pode usar fotos suas, do Pinterest ou de qualquer site. No computador, dá para arrastar a imagem de outra aba até aqui.")); }
+      // Vídeos de referência
+      if (ed) {
+        s.append(el("span", "rotulo-mini", "Vídeos de referência"));
+        const w = areaLista(f, "links", "Cole links de Reels, TikTok ou YouTube, um por linha");
+        w.querySelector("textarea").style.minHeight = "70px"; s.append(w);
+      } else {
+        const ok = f.links.filter((u) => /^https?:\/\//i.test(u));
+        if (ok.length) {
+          const ul = el("ul", "links-ref");
+          ok.forEach((u, i) => {
+            let site = ""; try { site = new URL(u).hostname.replace(/^www\./, ""); } catch (e) {}
+            const li = el("li"); const a = el("a", null, "Referência " + (i + 1) + (site ? " · " + site : "") + " ↗");
+            a.href = u; a.target = "_blank"; a.rel = "noopener"; li.append(a); ul.append(li);
+          });
+          s.append(el("span", "rotulo-mini", "Vídeos de referência"), ul);
+        }
+      }
+      corpo.append(s);
+    }
+
+    // 02 cores
+    if (ed || f.cores.length) {
+      const s = bloco(num(), "Cores da cena"); const pal = el("div", "paleta");
+      f.cores.forEach((c, i) => {
+        const d = el("div", "cor"); const am = el("span", "amostra"); am.style.background = c.hex;
+        const p = el("p"); const hx = el("small", null, c.hex.toUpperCase());
+        if (ed) {
+          const ic = el("input"); ic.type = "color"; ic.value = c.hex; ic.setAttribute("aria-label", "Escolher cor");
+          ic.addEventListener("input", () => { c.hex = ic.value; am.style.background = c.hex; hx.textContent = c.hex.toUpperCase(); salvar(); });
+          am.append(ic);
+          const x = el("button", "tirar", "✕"); x.type = "button"; x.setAttribute("aria-label", "Tirar cor"); x.style.top = "4px"; x.style.right = "4px"; x.style.width = "24px"; x.style.height = "24px";
+          x.onclick = () => { f.cores.splice(i, 1); salvar(); desenhar(); }; d.append(x);
+        }
+        p.append(campo("span", null, c, "nome", "Nome da cor"), hx); d.prepend(am); d.append(p); pal.append(d);
+      });
+      if (ed) { const a = el("button", "add-cor", "+ Cor"); a.type = "button"; a.onclick = () => { f.cores.push({ hex: "#c9a86a", nome: "" }); salvar(); desenhar(); }; pal.append(a); }
+      s.append(pal);
+      if (ed) s.append(el("p", "ajuda", "Toque no quadradinho colorido para trocar a cor."));
+      corpo.append(s);
+    }
+
+    // Regras da marca
+    if (ed || f.regras.sim.length || f.regras.nao.length) {
+      const s = bloco(num(), "Regras da marca"); const g = el("div", "regras");
+      [["sim", "Precisa ter", "Palavras, @, hashtag, informações obrigatórias"], ["nao", "Não pode", "Frases, promessas ou cenas proibidas"]].forEach(([k, t, ph]) => {
+        if (!ed && !f.regras[k].length) return;
+        const w = el("div", "regra " + k); w.append(el("h4", null, t));
+        if (ed) w.append(areaLista(f.regras, k, ph));
+        else { const ul = el("ul", "lista"); f.regras[k].forEach((x) => ul.append(el("li", null, x))); w.append(ul); }
+        g.append(w);
+      });
+      s.append(g); corpo.append(s);
+    }
+
+    // 03 storyboard
+    const sb = bloco(num(), "Storyboard"); sb.id = "storyboard"; const board = el("div", "board");
+    f.cenas.forEach((c, i) => {
+      const q = el("div", "quadro");
+      const tel = el(ed ? "button" : "div", "tela-cel" + (c.foto ? " com-foto" : ""));
+      const poeFoto = (d) => { c.foto = d; salvar(); desenhar(); };
+      if (ed) { tel.type = "button"; tel.setAttribute("aria-label", (c.foto ? "Trocar a foto do take " : "Pôr foto no take ") + (i + 1)); tel.onclick = () => pedirFoto(poeFoto); aceitarSoltar(tel, poeFoto); }
+      if (c.foto) tel.append(imagem(c.foto, "Take " + (i + 1)));
+      tel.append(el("span", "num", String(i + 1)));
+      if (ed && !c.foto) tel.append(el("span", "pede", "+ foto"));
+      if (c.plano) tel.append(el("span", "plano", c.plano));
+      const txt = el("div");
+      const topo = el("div", "quadro-topo");
+      topo.append(campo("span", "parte", c, "parte", "Parte"), campo("span", "tempo", c, "tempo", "0 a 3s"));
+      txt.append(topo);
+      if (ed || c.fala) txt.append(campo("p", "fala", c, "fala", "O que eu falo"));
+      if (ed || c.cena) txt.append(campo("p", "cena-txt", c, "cena", "O que aparece e o que eu faço"));
+      if (ed) {
+        const r1 = el("span", "rotulo-mini", "Na tela"); txt.append(r1, campo("p", "cena-txt", c, "tela", "Texto que aparece escrito"));
+        const r2 = el("span", "rotulo-mini", "Plano"); txt.append(r2, campo("p", "cena-txt", c, "plano", "Close, plano médio, detalhe...", () => {
+          let pl = tel.querySelector(".plano"); if (!pl) { pl = el("span", "plano"); tel.append(pl); } pl.textContent = c.plano;
+        }));
+        txt.append(botoesImagem(poeFoto, !!c.foto, () => { c.foto = ""; salvar(); desenhar(); }));
+        const x = el("button", "tirar", "✕"); x.type = "button"; x.setAttribute("aria-label", "Apagar take " + (i + 1));
+        x.onclick = () => { if (confirm("Apagar o take " + (i + 1) + "?")) { f.cenas.splice(i, 1); salvar(); desenhar(); } };
+        q.append(x);
+      } else if (c.tela) txt.append(el("span", "na-tela", "Na tela: " + c.tela));
+      q.prepend(tel); q.append(txt); board.append(q);
+    });
+    if (ed) { const a = el("button", "bt-leve", "+ Adicionar take"); a.type = "button"; a.onclick = () => { f.cenas.push({ parte: "Take " + (f.cenas.length + 1), tempo: "", plano: "", fala: "", cena: "", tela: "", foto: "" }); salvar(); desenhar(); }; board.append(a); }
+    else if (!f.cenas.length) board.append(el("p", "ajuda", "Ainda sem takes."));
+    sb.append(board); corpo.append(sb);
+
+    // Ganchos para testar
+    if (ed || f.ganchos.length) {
+      const s = bloco(num(), "Ganchos para testar");
+      s.append(el("p", "ajuda", "Mesmo vídeo, mesmo look e mesmo canto: só muda o começo. O editor troca os primeiros segundos e a marca testa qual prende mais."));
+      const g = el("div", "board"); g.style.marginTop = "14px";
+      f.ganchos.forEach((h, i) => {
+        const q = el("div", "quadro gancho-q");
+        const t = el("div");
+        t.append(campo("p", "parte-g", h, "nome", "Gancho B"));
+        if (ed || h.fala) t.append(campo("p", "fala", h, "fala", "O que eu falo"));
+        if (ed || h.cena) t.append(campo("p", "cena-txt", h, "cena", "O que aparece e o que eu faço"));
+        if (ed) t.append(el("span", "rotulo-mini", "Na tela"), campo("p", "cena-txt", h, "tela", "Texto que aparece escrito"));
+        else if (h.tela) t.append(el("span", "na-tela", "Na tela: " + h.tela));
+        if (ed) { const x = el("button", "tirar", "✕"); x.type = "button"; x.setAttribute("aria-label", "Apagar gancho"); x.onclick = () => { f.ganchos.splice(i, 1); salvar(); desenhar(); }; q.append(x); }
+        q.append(t); g.append(q);
+      });
+      if (ed) { const a = el("button", "bt-leve", "+ Adicionar gancho"); a.type = "button"; a.onclick = () => { f.ganchos.push({ nome: "Gancho " + String.fromCharCode(66 + f.ganchos.length), fala: "", cena: "", tela: "" }); salvar(); desenhar(); }; g.append(a); }
+      s.append(g); corpo.append(s);
+    }
+
+    // Liga/desliga de cada seção (ex.: quem edita o próprio vídeo desliga "Takes extras")
+    function chave(k, texto) {
+      const lb = el("label", "marcar chave"); const cb = el("input"); cb.type = "checkbox"; cb.checked = f.mostrar[k] !== false;
+      cb.addEventListener("change", () => { f.mostrar[k] = cb.checked; salvar(); desenhar(); });
+      lb.append(cb, document.createTextNode(" " + (texto || "Mostrar na ficha"))); return lb;
+    }
+    const ligado = (k) => f.mostrar[k] !== false;
+
+    // Antes de gravar + takes extras
+    const duas = el("section", "duas"); let numerado = false;
+    [["Antes de gravar", "checklist", "lista", "Um item por linha"], ["Takes extras para o editor", "extras", "lista extras", "Detalhes, textura, mãos, ambiente..."]].forEach(([t, k, cls, ph]) => {
+      if (!ed && (!ligado(k) || !f[k].length)) return;
+      const w = el("div"); if (ed && !ligado(k)) w.className = "desligado";
+      let n = ""; if (!numerado && ligado(k)) { numerado = true; n = num(); }
+      const tb = el("div", "titulo-bloco"); tb.append(el("p", "sobre", n), el("h3", null, t)); w.append(tb);
+      if (ed) { w.append(chave(k)); if (ligado(k)) w.append(areaLista(f, k, ph)); else w.append(el("p", "ajuda", k === "extras" ? "Desligado: você mesma edita o vídeo." : "Desligado: não aparece para a marca.")); }
+      else { const ul = el("ul", cls); f[k].forEach((x) => ul.append(el("li", null, x))); w.append(ul); }
+      duas.append(w);
+    });
+    if (duas.children.length) corpo.append(duas);
+
+    // Perguntas para a marca (no modo ver, viram campos dentro da resposta)
+    if (ed) {
+      const s = bloco(ligado("perguntas") ? num() : "", "Para a marca me confirmar");
+      if (!ligado("perguntas")) s.className = "desligado";
+      s.append(chave("perguntas"));
+      if (ligado("perguntas")) { s.append(areaLista(f, "perguntas", "Uma pergunta por linha")); s.append(el("p", "ajuda", "A marca responde cada pergunta junto com a aprovação.")); }
+      else s.append(el("p", "ajuda", "Desligado: não aparece para a marca."));
+      corpo.append(s);
+    }
+
+    // Entrega (opcional)
+    if (ed) {
+      const s = el("section", "opcional-entrega");
+      const lb = el("label", "marcar"); const cb = el("input"); cb.type = "checkbox"; cb.checked = !!f.mostrarEntrega;
+      cb.addEventListener("change", () => { f.mostrarEntrega = cb.checked; salvar(); desenhar(); });
+      lb.append(cb, document.createTextNode(" Mostrar a entrega na ficha"));
+      s.append(lb);
+      if (f.mostrarEntrega) { const tb = el("div", "titulo-bloco"); tb.style.marginTop = "14px"; tb.append(el("p", "sobre", num()), el("h3", null, "Entrega")); s.append(tb, areaLista(f, "entrega", "Um item por linha")); }
+      else s.append(el("p", "ajuda", "Desligado: o escopo você combina direto com a marca."));
+      corpo.append(s);
+    } else if (f.mostrarEntrega && f.entrega.length) {
+      const s = bloco(num(), "Entrega"); const ul = el("ul", "lista entrega"); f.entrega.forEach((x) => ul.append(el("li", null, x))); s.append(ul); corpo.append(s);
+    }
+
+    if (!ed) corpo.append(formularioResposta(f, num()));
+    if (ed && f.nuvem) { const r = el("div", "resposta-marca"); r.id = "respostaMarca"; corpo.prepend(r); mostrarResposta(f, r); }
+
+    folha.append(corpo);
+    const ass = el("footer", "assinatura"); ass.append(el("b", null, "Débora Dominique"), el("span", null, [f.marca, f.produto, f.data].filter(Boolean).join(" · ")));
+    folha.append(ass); main.append(folha); pag.append(main);
+  }
+
+  /* ---------- Aprovar ou reprovar ---------- */
+  function formularioResposta(f, n) {
+    const s = el("section", "aprovar"); s.id = "responder";
+    const tb = el("div", "titulo-bloco"); tb.append(el("p", "sobre", n), el("h3", null, "Sua resposta")); s.append(tb);
+    s.append(el("p", "ajuda", modoMarca ? "Leu tudo? Me conta se a ficha e o roteiro estão aprovados. A resposta chega direto para mim." : "Prévia: é aqui que a marca aprova ou pede ajustes quando abrir pelo link."));
+    const form = el("form", "cartao-resposta"); form.noValidate = true;
+    let decisao = "";
+    const dec = el("div", "decisao");
+    const bA = el("button", "bt-aprovar", "Aprovado"); bA.type = "button"; bA.setAttribute("aria-pressed", "false");
+    const bR = el("button", "bt-reprovar", "Reprovado"); bR.type = "button"; bR.setAttribute("aria-pressed", "false");
+    dec.append(bA, bR);
+    const grupoDec = el("div", "campo-r"); grupoDec.append(el("p", "rotulo-r", "A ficha e o roteiro estão:"), dec); form.append(grupoDec);
+
+    const campoMudar = el("div", "campo-r"); campoMudar.hidden = true;
+    const lM = el("label", "rotulo-r", "O que devo mudar?"); const tM = el("textarea"); tM.id = "respMudar"; lM.htmlFor = "respMudar";
+    campoMudar.append(lM, tM); form.append(campoMudar);
+
+    const respostas = [];
+    if (ligado2(f, "perguntas") && f.perguntas.length) {
+      const g = el("div", "campo-r"); g.append(el("p", "rotulo-r", "Se puder, já me responde:"));
+      f.perguntas.forEach((q, i) => {
+        const l = el("label", "pergunta-r", (i + 1) + ". " + q); const inp = el("textarea"); inp.rows = 2; inp.id = "respP" + i; l.htmlFor = inp.id;
+        respostas.push([q, inp]); g.append(l, inp);
+      });
+      form.append(g);
+    }
+    const cD = el("div", "campo-r"); const lD = el("label", "rotulo-r"); lD.append("Algum detalhe para acrescentar? ", el("span", "opcional", "(opcional)"));
+    const tD = el("textarea"); tD.id = "respDetalhe"; lD.htmlFor = "respDetalhe"; cD.append(lD, tD); form.append(cD);
+    const cN = el("div", "campo-r"); const lN = el("label", "rotulo-r"); lN.append("Seu nome ", el("span", "opcional", "(opcional)"));
+    const iN = el("input"); iN.type = "text"; iN.id = "respNome"; iN.autocomplete = "name"; lN.htmlFor = "respNome"; cN.append(lN, iN); form.append(cN);
+    const pote = el("input"); pote.type = "text"; pote.tabIndex = -1; pote.autocomplete = "off"; pote.className = "pote"; pote.setAttribute("aria-hidden", "true"); form.append(pote);
+    const enviar = el("button", "bt-enviar", "Escolha Aprovado ou Reprovado"); enviar.type = "submit"; enviar.disabled = true;
+    const aviso = el("p", "aviso-erro"); aviso.setAttribute("role", "alert");
+    form.append(enviar, aviso);
+
+    function escolher(v) {
+      decisao = v; bA.setAttribute("aria-pressed", String(v === "APROVADO")); bR.setAttribute("aria-pressed", String(v === "REPROVADO"));
+      campoMudar.hidden = v !== "REPROVADO"; enviar.disabled = !modoMarca;
+      enviar.textContent = modoMarca ? (v === "APROVADO" ? "Enviar aprovação" : "Enviar ajustes") : "Só a marca envia, pelo link";
+      aviso.textContent = ""; if (v === "REPROVADO") tM.focus();
+    }
+    bA.onclick = () => escolher("APROVADO"); bR.onclick = () => escolher("REPROVADO");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!modoMarca || !decisao || pote.value) return;
+      const mudar = tM.value.trim();
+      if (decisao === "REPROVADO" && !mudar) { aviso.textContent = "Me conta o que devo mudar, por favor."; tM.focus(); return; }
+      const nomeFicha = [f.marca, f.produto].filter(Boolean).join(" · ") || "Ficha de gravação";
+      const dados = { Ficha: nomeFicha, Resposta: decisao };
+      if (decisao === "REPROVADO") dados["O que devo mudar"] = mudar;
+      respostas.forEach(([q, inp]) => { dados[q] = inp.value.trim() || "(em branco)"; });
+      dados["Detalhes"] = tD.value.trim() || "(em branco)";
+      dados["Nome"] = iN.value.trim() || "(em branco)";
+      dados["Link da ficha"] = location.href;
+      const assunto = "Ficha " + nomeFicha + ": " + decisao;
+      enviar.disabled = true; const txt = enviar.textContent; enviar.textContent = "Enviando..."; aviso.textContent = "";
+      let guardou = false, mandou = false;
+      try { guardou = await rpc("responder_ficha", { p_id: idLink, p_resposta: dados }); } catch (err) {}
+      try {
+        const r = await fetch("https://formsubmit.co/ajax/" + EMAIL_RESPOSTA, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...dados, _subject: assunto, _template: "table", _captcha: "false" }) });
+        const j = await r.json().catch(() => ({})); mandou = r.ok && String(j.success) !== "false";
+      } catch (err) {}
+      enviar.disabled = false; enviar.textContent = txt;
+      if (guardou || mandou) {
+        const ok = el("div", "obrigada"); ok.tabIndex = -1;
+        ok.append(el("h3", null, decisao === "APROVADO" ? "Aprovação recebida. Obrigada!" : "Recebi seus ajustes. Obrigada!"),
+          el("p", null, decisao === "APROVADO" ? "Já vou seguir com a gravação. Qualquer novidade, eu te chamo." : "Vou ajustar e te mando a nova versão neste mesmo link."));
+        form.replaceWith(ok); ok.focus();
+      } else {
+        aviso.textContent = "Não consegui enviar por aqui. Abri o seu e-mail com a resposta pronta. Se preferir, me chama no WhatsApp.";
+        location.href = "mailto:" + EMAIL_RESPOSTA + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(Object.entries(dados).map(([k, v]) => k + ": " + v).join("\n\n"));
+      }
+    });
+    s.append(form); return s;
+  }
+  function ligado2(f, k) { return !f.mostrar || f.mostrar[k] !== false; }
+
+  /* ---------- Link para a marca (fica salvo no Supabase) ---------- */
+  let sbCliente = null;
+  function cliente() {
+    if (!sbCliente && window.supabase) sbCliente = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+    return sbCliente;
+  }
+  async function logada() { const c = cliente(); if (!c) return false; const { data } = await c.auth.getSession(); return !!(data && data.session); }
+  function pedirLogin() {
+    return new Promise((resolve) => {
+      const d = $("janelaEntrar"); $("entrarAviso").textContent = "";
+      const fim = (v) => { d.close(); $("formEntrar").onsubmit = null; $("entrarCancelar").onclick = null; resolve(v); };
+      $("entrarCancelar").onclick = () => fim(false);
+      $("formEntrar").onsubmit = async (e) => {
+        e.preventDefault(); $("entrarBotao").disabled = true;
+        const { error } = await cliente().auth.signInWithPassword({ email: $("entrarEmail").value.trim(), password: $("entrarSenha").value });
+        $("entrarBotao").disabled = false;
+        if (error) { $("entrarAviso").textContent = "E-mail ou senha não conferem. Tente de novo."; return; }
+        fim(true);
+      };
+      d.showModal(); $("entrarEmail").focus();
+    });
+  }
+  async function gerarLink() {
+    const f = F();
+    if (!cliente()) { alert("Sem internet agora. Tente de novo daqui a pouco."); return; }
+    if (!(await logada()) && !(await pedirLogin())) return;
+    const btn = $("link"); const txt = btn.textContent; btn.disabled = true; btn.textContent = "Salvando...";
+    const dados = JSON.parse(JSON.stringify(f)); delete dados.roteiro; delete dados.nuvem;
+    const { data, error } = await cliente().from("fichas").upsert({ local_id: f.id, dados, atualizado_em: new Date().toISOString() }, { onConflict: "user_id,local_id" }).select("id").single();
+    btn.disabled = false; btn.textContent = txt;
+    if (error) {
+      const falta = /fichas|PGRST205|42P01|relation/i.test(error.message + error.code);
+      alert(falta ? "Falta ativar as fichas online: rode o arquivo fichas.sql no Supabase (SQL Editor) e tente de novo." : "Não consegui salvar a ficha online: " + error.message);
+      return;
+    }
+    f.nuvem = data.id; salvar();
+    const base = location.protocol === "file:" ? "https://deboradominique.com/ficha" : location.origin + location.pathname.replace(/\.html$/, "");
+    const link = base + "?f=" + data.id;
+    $("linkTexto").value = link;
+    const msg = "Oi! Segue a ficha de gravação" + (f.marca ? " do vídeo da " + f.marca : "") + ": " + link + "\n\nPor lá vocês veem roteiro, storyboard e mood, e já aprovam ou pedem ajustes em poucos cliques.";
+    $("linkWhats").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    $("janelaLink").showModal();
+  }
+  async function mostrarResposta(f, caixa) {
+    if (!cliente() || !(await logada())) return;
+    const { data } = await cliente().from("fichas").select("resposta, respondido_em").eq("id", f.nuvem).maybeSingle();
+    if (!data || !data.resposta) { caixa.append(el("p", "ajuda", "Link enviado. A resposta da marca vai aparecer aqui.")); return; }
+    const r = data.resposta; const quando = new Date(data.respondido_em).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+    caixa.classList.add(r.Resposta === "APROVADO" ? "aprovada" : "reprovada");
+    caixa.append(el("strong", null, (r.Resposta === "APROVADO" ? "✓ Aprovada" : "✕ Reprovada") + " em " + quando + (r.Nome && r.Nome !== "(em branco)" ? " por " + r.Nome : "")));
+    const ul = el("ul");
+    Object.entries(r).forEach(([k, v]) => { if (["Ficha", "Resposta", "Nome", "Link da ficha", "em"].includes(k) || v === "(em branco)") return; const li = el("li"); li.append(el("b", null, k + ": "), document.createTextNode(String(v))); ul.append(li); });
+    if (ul.children.length) caixa.append(ul);
+  }
+  $("link").addEventListener("click", gerarLink);
+  $("linkCopiar").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("linkTexto").value); $("linkCopiar").textContent = "Copiado ✓"; } catch (e) { $("linkTexto").select(); } setTimeout(() => { $("linkCopiar").textContent = "Copiar link"; }, 2000); });
+  $("linkFechar").addEventListener("click", () => $("janelaLink").close());
+
+  /* ---------- Botões da barra ---------- */
+  $("escolher").addEventListener("change", (e) => { banco.atual = e.target.value; salvar(); desenhar(); window.scrollTo(0, 0); });
+  $("nova").addEventListener("click", () => { const id = "f" + Date.now(); banco.lista.unshift(completar(Object.assign({ id }, NOVA()))); banco.atual = id; banco.modo = "edit"; salvar(); desenhar(); window.scrollTo(0, 0); });
+  $("apagar").addEventListener("click", () => {
+    const f = F(); const nome = [f.marca, f.produto].filter(Boolean).join(" · ") || "esta ficha";
+    if (!confirm("Apagar " + nome + "? Não dá para desfazer.")) return;
+    banco.lista = banco.lista.filter((x) => x.id !== f.id);
+    if (!banco.lista.length) { const id = "f" + Date.now(); banco.lista.push(Object.assign({ id }, NOVA())); }
+    banco.atual = banco.lista[0].id; salvar(); desenhar();
+  });
+  $("modo").addEventListener("click", () => { banco.modo = editando() ? "ver" : "edit"; salvar(); desenhar(); window.scrollTo(0, 0); });
+  $("pdf").addEventListener("click", () => window.print());
+  let modoAntes = null;
+  window.addEventListener("beforeprint", () => { modoAntes = banco.modo; if (editando()) { banco.modo = "ver"; desenhar(); } });
+  window.addEventListener("afterprint", () => { if (modoAntes && modoAntes !== banco.modo) { banco.modo = modoAntes; desenhar(); } modoAntes = null; });
+
+  window.__lerRoteiro = lerRoteiro;
+  if (modoMarca) {
+    document.body.classList.add("modo-marca");
+    $("pagina").append(el("p", "carregando", "Abrindo a ficha..."));
+    rpc("ver_ficha", { p_id: idLink }).then((r) => {
+      if (!r || !r.dados) throw new Error("não achei");
+      fichaMarca = completar(r.dados); desenhar();
+    }).catch(() => {
+      $("pagina").innerHTML = ""; $("pagina").append(el("p", "carregando", "Não encontrei essa ficha. Confira o link com a Débora."));
+    });
+  } else desenhar();
+})();
+</script>
+</body>
+</html>
