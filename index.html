@@ -256,7 +256,8 @@
 
   /* Pacotes */
   .pacotes { display: grid; gap: 16px; align-items: stretch; }
-  @media (min-width: 860px) { .pacotes { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 860px) { .pacotes { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .pacotes { grid-template-columns: repeat(4, 1fr); gap: 14px; } .pacote { padding: 26px 20px; } .pacote h3 { font-size: 1.35rem; } }
   .pacote { position: relative; background: #fff; border-radius: var(--raio); padding: 28px 24px; display: flex; flex-direction: column; box-shadow: 0 14px 30px -22px rgba(26, 16, 12, .5); border: 2px solid transparent; }
   .pacote.mais { border-color: var(--vinho); }
   .pacote .faixa { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--vinho); color: #fff; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
@@ -267,7 +268,7 @@
   .avulsos { margin-top: 34px; text-align: center; }
   .avulsos h3 { font-size: 1.25rem; margin-bottom: 14px; }
   .avulsos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  @media (min-width: 860px) { .avulsos ul { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 860px) { .avulsos ul { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 859px) { .avulsos li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
   .avulsos li { background: #fff; border-radius: 16px; padding: 14px 10px; box-shadow: 0 10px 24px -20px rgba(26, 16, 12, .5); font-size: .85rem; color: var(--suave); }
   .avulsos li b { display: block; font-family: var(--titulo); font-size: 1.25rem; color: var(--vinho); font-weight: 600; margin-top: 4px; }
@@ -548,7 +549,7 @@
         <span class="rotulo">Pacotes</span>
         <h2>Escolha um <em>ponto de partida</em></h2>
         <p>Escolha o pacote e me chama no WhatsApp: a mensagem já vai com o nome dele.</p>
-        <p class="selo-uso">✓ Direito de uso de todos os vídeos UGC por 6 meses já incluso em todos os pacotes, inclusive em anúncios.</p>
+        <p class="selo-uso">✓ Direito de uso de todos os vídeos e fotos UGC por 6 meses já incluso em todos os pacotes, inclusive em anúncios.</p>
       </div>
       <div class="pacotes" id="listaPacotes"></div>
       <div class="avulsos aparecer">
@@ -558,6 +559,7 @@
           <li>Foto UGC<b>R$ 70</b></li>
           <li>Collab no meu Instagram<b>R$ 700</b></li>
           <li>Vídeo em casal (vídeo completo)<b>R$ 700</b></li>
+          <li>+2 ganchos extras no mesmo vídeo<b>R$ 70</b></li>
           <li>Mais tempo em anúncios<b>a partir de R$ 250</b></li>
         </ul>
       </div>
@@ -646,8 +648,8 @@ const VIDEOS = [
   { nicho: 'Experiências', titulo: 'Restaurante', marca: 'Don Juan', formato: 'Experiência', youtube: 'K8VOumu1UL4' },
   { nicho: 'Experiências', titulo: 'Restaurante', marca: 'Escritório do Chef', formato: 'Experiência', youtube: '_uw77bzDcxc' },
   { nicho: 'Experiências', titulo: 'Restaurante', marca: 'O Pescador', formato: 'Experiência', youtube: 'xkp8hMjhBew' },
-  { nicho: 'Beleza', titulo: 'Clínica de estética', marca: '', formato: 'Experiência', youtube: 'JrArWvjbmLo' },
-  { nicho: 'Beleza', titulo: 'Regeneração de sobrancelhas', marca: 'Carol Sucupira', formato: 'Experiência', youtube: 'kWBKeNaXdzs' },
+  { nicho: 'Beleza', titulo: 'Clínica de estética', marca: 'Carolina Sucupira', formato: 'Experiência', youtube: 'JrArWvjbmLo' },
+  { nicho: 'Beleza', titulo: 'Regeneração de sobrancelhas', marca: 'Carolina Sucupira', formato: 'Experiência', youtube: 'kWBKeNaXdzs' },
   { nicho: 'Beleza', titulo: 'Day spa', marca: 'Oásis da Vida', formato: 'Experiência', youtube: 'GOgV317TdoA' },
   { nicho: 'Beleza', titulo: 'Experiência em salão', marca: 'Casa Castaño', formato: 'Experiência', youtube: 'jA84uStpzys' },
   { nicho: 'Negócios e apps', titulo: 'Máquina de cartão', marca: 'Liberty Pay', formato: 'Demonstração', youtube: '0gr2WSWjvS8' },
@@ -660,23 +662,28 @@ const VIDEOS = [
 // Preço avulso (o mesmo da lista "Ou monte do seu jeito"): usado para mostrar a economia de cada pacote
 const AVULSO = { video: 350, foto: 70 };
 const PACOTES = [
-  { nome: 'Primeiro encontro', preco: '620', videos: 2, fotos: 2, para: 'Ideal para as primeiras parcerias ou para testar conteúdo.', itens: ['2 vídeos UGC', '2 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses'] },
-  { nome: 'Rotina', preco: '900', videos: 3, fotos: 3, para: 'Para marcas que querem presença contínua e conteúdo variado.', destaque: 'Mais escolhido', itens: ['3 vídeos UGC', '3 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses'] },
-  { nome: 'Parceria completa', preco: '1.450', videos: 5, fotos: 5, para: 'Campanha completa para quem busca impacto máximo.', itens: ['5 vídeos UGC', '5 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses'], presente: 'Automação ManyChat de presente: o link de compra chega sozinho para quem comenta.' }
+  { nome: 'Primeiro encontro', preco: '620', videos: 2, fotos: 2, para: 'Ideal para as primeiras parcerias ou para testar conteúdo.', itens: ['2 vídeos UGC', '2 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses (vídeos e fotos)'] },
+  { nome: 'Rotina', preco: '900', videos: 3, fotos: 3, para: 'Para marcas que querem presença contínua e conteúdo variado.', destaque: 'Mais escolhido', itens: ['3 vídeos UGC', '3 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses (vídeos e fotos)'] },
+  { nome: 'Parceria completa', preco: '1.450', videos: 5, fotos: 5, para: 'Campanha completa para quem busca impacto máximo.', itens: ['5 vídeos UGC', '5 fotos UGC', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses (vídeos e fotos)'], presente: 'Automação ManyChat de presente: o link de compra chega sozinho para quem comenta.' }
 ];
 // Ofertas para marca que anuncia: só aparecem quando a Débora definir o preço (preco: null = escondida)
 const OFERTAS_ANUNCIO = [
-  { nome: 'Teste de anúncio', preco: null, videos: 1, fotos: 0, para: 'Para a marca descobrir qual gancho vende mais.', itens: ['1 vídeo UGC', '3 aberturas diferentes', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos'] },
+  { nome: 'Teste de anúncio', preco: '420', videos: 1, fotos: 0, para: 'Para a marca descobrir qual gancho vende mais.', itens: ['1 vídeo UGC', '3 aberturas diferentes (2 ganchos extras)', 'Roteiro', 'Gravação + edição', 'Até 2 ajustes inclusos', 'Direito de uso por 6 meses'] },
   { nome: 'Mensal', preco: null, para: 'Vídeos todo mês, com calendário de entrega.', itens: ['Número fixo de vídeos por mês', 'Calendário de entrega', 'Roteiro', 'Gravação + edição'] }
 ];
 
 const DUVIDAS = [
-  { p: 'Os pacotes incluem direito de uso?', r: 'Sim. Todos os pacotes já incluem 6 meses de direito de uso dos vídeos, inclusive em anúncios. Mais tempo ou exclusividade entram à parte.' },
+  { p: 'Os pacotes incluem direito de uso?', r: 'Sim. Todos os pacotes já incluem 6 meses de direito de uso dos vídeos, inclusive em anúncios. Mais tempo de uso entra à parte, e exclusividade é sob consulta.' },
   { p: 'Qual o prazo?', r: 'Até 10 dias corridos depois de receber o produto. Tem data de campanha? Me avisa no início.' },
   { p: 'Você escreve o roteiro?', r: 'Sim. Eu proponho e você aprova antes de eu gravar. Se você já tiver um roteiro, eu gravo a partir dele.' },
   { p: 'Em que formato o vídeo chega?', r: 'Vertical 9:16, gravado em 4K com equipamento próprio, editado e com trilha licenciada.' },
   { p: 'Quantos ajustes estão inclusos?', r: 'Até 2 ajustes inclusos, depois que você vê a primeira versão.' },
   { p: 'O vídeo em casal é um adicional?', r: 'Não. Os R$ 700 são o preço do vídeo completo, gravado por mim e pelo Pedro.' },
+  { p: 'O direito de uso vale para as fotos?', r: 'Sim. Os 6 meses valem para os vídeos e para as fotos.' },
+  { p: 'Você emite nota fiscal?', r: 'Sim. O pagamento é por Pix, com 50% na assinatura do contrato.' },
+  { p: 'O que são os ganchos extras?', r: 'São aberturas diferentes para o mesmo vídeo, para a marca testar qual prende mais no anúncio. Dois ganchos extras no mesmo vídeo custam R$ 70.' },
+  { p: 'O que a collab inclui?', r: 'A publicação do vídeo em collab no meu perfil do Instagram, junto com o perfil da marca.' },
+  { p: 'Você faz exclusividade?', r: 'Sim, sob consulta. Me chama no WhatsApp e me conta o período e o segmento.' },
   { p: 'Você grava fora de casa?', r: 'Sim: restaurantes, lojas, clínicas e passeios em BH, e também em viagens.' }
 ];
 
