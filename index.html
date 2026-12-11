@@ -347,7 +347,7 @@
   .player-topo { display: flex; justify-content: space-between; align-items: center; color: var(--creme-claro); margin-bottom: 8px; gap: 12px; font-size: .9rem; }
   .player-topo button { border: 0; background: rgba(247, 240, 225, .15); color: #fff; width: 38px; height: 38px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
   .player-video { aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #000; max-height: calc(92vh - 50px); margin: 0 auto; }
-  .player-video iframe { width: 100%; height: 100%; border: 0; }
+  .player-video iframe, .player-video video { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; background: #000; }
 
   .aparecer { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
   .aparecer.visivel { opacity: 1; transform: none; }
@@ -787,12 +787,17 @@ function posicaoWhats() {
 addEventListener('scroll', posicaoWhats, { passive: true }); addEventListener('resize', posicaoWhats); posicaoWhats();
 
 // Player de vídeo
+// Vídeos guardados no próprio site (pasta videos/). Os outros ainda tocam pelo YouTube.
+const VIDEO_LOCAL = new Set(['GOgV317TdoA','K8VOumu1UL4','LXOt1Km0l8U','MOTjN6gi-Pw','MVcUDSwgCNU','Nq430QknurE','XNMh7_DjzD4','Y6ZI7AHrTJY','YTOGsTocHqM','_uw77bzDcxc','adYP_45ZoYY','c0vTg_vd7ls','ccJmGl4K-B8','dYL8_a_19Xs','hnvOJXSc0QI','jA84uStpzys','jV5QCSwgoME','kWBKeNaXdzs','poU6Iwmuse8','r4JxEnoy7UI','rdqfS2j1AFY','sMExq3hlOH4','ufx-9eaCAgM']);
 const player = $('player');
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-video]'); if (!b) return;
   $('playerTitulo').textContent = b.dataset.titulo;
   if (window.Rastreio) Rastreio.video(b.dataset.video, b.dataset.titulo, b); // conta no painel
-  $('playerVideo').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(b.dataset.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  const id = b.dataset.video;
+  $('playerVideo').innerHTML = VIDEO_LOCAL.has(id)
+    ? `<video src="videos/${id}.mp4" poster="img/videos/${id}.jpg" controls autoplay playsinline preload="metadata" controlslist="nodownload" title="${esc(b.dataset.titulo)}"></video>`
+    : `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(b.dataset.titulo)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   player.showModal();
 });
 $('playerFechar').addEventListener('click', () => player.close());
