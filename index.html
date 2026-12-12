@@ -89,11 +89,11 @@
   .balao.recebido::after { left: -6px; background: #fff; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
   .balao.enviado { background: var(--vinho); color: #fff; border-bottom-right-radius: 6px; }
   .balao.enviado::after { right: -6px; background: var(--vinho); clip-path: polygon(0 0, 100% 100%, 0 100%); }
-  .p1 { top: 12%; left: 58%; }
+  .p1 { top: 27%; left: 36%; }
   .p2 { top: 24%; left: 2%; animation-delay: -1.2s; }
   .p3 { top: 47%; right: 7%; animation-delay: -2.5s; }
   .p4 { top: 63%; left: 0; animation-delay: -3.7s; }
-  @media (min-width: 761px) and (max-width: 1250px) { .capa-midia { right: -6%; } .p1 { left: 36%; } .p3 { right: 20%; top: 50%; } }
+  @media (min-width: 761px) and (max-width: 1250px) { .capa-midia { right: -6%; } .p1 { left: 22%; top: 27%; } .p3 { right: 20%; top: 50%; } }
   @keyframes flutuar { 50% { transform: translateY(-7px); } }
   @media (prefers-reduced-motion: reduce) { .balao { animation: none; } }
 
@@ -107,7 +107,7 @@
     .botao-capa { width: 100%; }
     .capa-nota { text-align: center; padding: 0; }
     .balao { font-size: .78rem; padding: 8px 13px; border-radius: 16px; }
-    .p1 { top: 4%; left: auto; right: 5%; }
+    .p1 { top: 22%; left: 6%; right: auto; }
     .p2 { top: 14%; left: 5%; }
     .p3 { top: auto; bottom: 26%; right: 5%; }
     .p4 { top: auto; bottom: 14%; left: 5%; }
@@ -332,6 +332,8 @@
   .seletor button[aria-pressed="true"]::before { content: "✓ "; }
   .seletor-enviar { min-width: min(320px, 100%); }
   .contato .botoes { margin-top: 30px; }
+
+  @media (max-width: 430px) { .topo .logo { font-size: 1rem; white-space: nowrap; } .topo .botao { padding: 0 12px; font-size: .78rem; white-space: nowrap; } .topo .caixa { gap: 8px; } }
 
   /* Dúvidas */
   .duvidas { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
