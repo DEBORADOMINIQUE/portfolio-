@@ -709,7 +709,8 @@
 
     // 03 storyboard
     const sb = bloco(num(), "Storyboard"); sb.id = "storyboard"; const board = el("div", "board");
-    f.cenas.forEach((c, i) => {
+    // Um take com foto (usado no storyboard e nos hooks extras)
+    function quadroTake(c, i, lista) {
       const q = el("div", "quadro");
       const tel = el(ed ? "button" : "div", "tela-cel" + (c.foto ? " com-foto" : ""));
       const poeFoto = (d) => { c.foto = d; salvar(); desenhar(); };
@@ -731,21 +732,30 @@
         }));
         txt.append(botoesImagem(poeFoto, !!c.foto, () => { c.foto = ""; salvar(); desenhar(); }));
         const x = el("button", "tirar", "✕"); x.type = "button"; x.setAttribute("aria-label", "Apagar take " + (i + 1));
-        x.onclick = () => { if (confirm("Apagar o take " + (i + 1) + "?")) { f.cenas.splice(i, 1); salvar(); desenhar(); } };
+        x.onclick = () => { if (confirm("Apagar o take " + (i + 1) + "?")) { lista.splice(i, 1); salvar(); desenhar(); } };
         q.append(x);
       } else if (c.tela) txt.append(el("span", "na-tela", "Na tela: " + c.tela));
-      q.prepend(tel); q.append(txt); board.append(q);
-    });
+      q.prepend(tel); q.append(txt); return q;
+    }
+    f.cenas.forEach((c, i) => board.append(quadroTake(c, i, f.cenas)));
     if (ed) { const a = el("button", "bt-leve", "+ Adicionar take"); a.type = "button"; a.onclick = () => { f.cenas.push({ parte: "Take " + (f.cenas.length + 1), tempo: "", plano: "", fala: "", cena: "", tela: "", foto: "" }); salvar(); desenhar(); }; board.append(a); }
     else if (!f.cenas.length) board.append(el("p", "ajuda", "Ainda sem takes."));
     sb.append(board); corpo.append(sb);
 
-    // Ganchos para testar
+    // Hooks extras: outros começos para testar (podem ter takes com foto)
     if (ed || f.ganchos.length) {
-      const s = bloco(num(), "Ganchos para testar");
+      const s = bloco(num(), "Hooks extras");
       s.append(el("p", "ajuda", "Mesmo vídeo, mesmo look e mesmo canto: só muda o começo. O editor troca os primeiros segundos e a marca testa qual prende mais."));
       const g = el("div", "board"); g.style.marginTop = "14px";
       f.ganchos.forEach((h, i) => {
+        if (Array.isArray(h.takes) && h.takes.length) {
+          const cab = el("div"); cab.style.cssText = "display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:" + (i ? "10px" : "0");
+          cab.append(campo("p", "parte-g", h, "nome", "Hook extra"));
+          if (ed) { const x = el("button", null, "Apagar este hook"); x.style.cssText = "font-size:.74rem;border:1px solid var(--linha);background:var(--creme-claro);border-radius:999px;padding:4px 10px;color:var(--texto-suave);white-space:nowrap"; x.type = "button"; x.onclick = () => { if (confirm("Apagar este hook extra inteiro?")) { f.ganchos.splice(i, 1); salvar(); desenhar(); } }; cab.append(x); }
+          g.append(cab);
+          h.takes.forEach((c, j) => g.append(quadroTake(c, j, h.takes)));
+          return;
+        }
         const q = el("div", "quadro gancho-q");
         const t = el("div");
         t.append(campo("p", "parte-g", h, "nome", "Gancho B"));
@@ -975,7 +985,27 @@
     }).catch(() => {
       $("pagina").innerHTML = ""; $("pagina").append(el("p", "carregando", "Não encontrei essa ficha. Confira o link com a Débora."));
     });
-  } else desenhar();
+  } else {
+    desenhar();
+    // Ficha pronta num arquivo: ficha.html?carregar=nome abre fichas/nome.js como ficha nova
+    const pronta = new URLSearchParams(location.search).get("carregar");
+    if (pronta && /^[a-z0-9-]+$/.test(pronta)) {
+      const sc = document.createElement("script");
+      sc.src = "fichas/" + pronta + ".js";
+      sc.onload = () => {
+        const nova = window.FICHA_PRONTA; if (!nova || !nova.id) return;
+        // Se já existe, só abre (não apaga o que você mudou), a não ser que o arquivo tenha versão mais nova
+        const copia = completar(JSON.parse(JSON.stringify(nova)));
+        const ja = banco.lista.findIndex((x) => x.id === nova.id);
+        if (ja < 0) banco.lista.unshift(copia);
+        else if ((banco.lista[ja].versao || 1) < (nova.versao || 1)) banco.lista[ja] = copia; // versão nova do arquivo troca a antiga
+        banco.atual = nova.id; salvar(); desenhar();
+        history.replaceState(null, "", location.pathname);
+      };
+      sc.onerror = () => alert("Não achei a ficha pronta \"" + pronta + "\".");
+      document.head.append(sc);
+    }
+  }
 })();
 </script>
 </body>
