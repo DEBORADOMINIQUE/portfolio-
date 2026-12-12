@@ -1,4 +1,4 @@
-/* Bolinhas de Natal, Papai Noel e renas saindo do mouse
+/* Bolinhas de Natal, Papai Noel e renas saindo do mouse (versão discreta: pequenas, poucas e rápidas)
    - Só no computador (mouse), só de 1º de dezembro a 6 de janeiro.
    - Respeita quem pediu menos animação no aparelho. */
 (function () {
@@ -20,20 +20,20 @@
   let ultimo = 0, vivas = 0, ux = 0, uy = 0;
   addEventListener('mousemove', (e) => {
     const agora = performance.now();
-    if (agora - ultimo < 22 || vivas > 90) return;
-    if (Math.hypot(e.clientX - ux, e.clientY - uy) < 8) return;
+    if (agora - ultimo < 70 || vivas > 24) return;
+    if (Math.hypot(e.clientX - ux, e.clientY - uy) < 18) return;
     ultimo = agora; ux = e.clientX; uy = e.clientY;
-    soltar(e); if (Math.random() < 0.6) soltar(e);
+    soltar(e);
   }, { passive: true });
 
   // 1 em cada 4 é Papai Noel ou rena; o resto são bolinhas
   function soltar(e) {
     const b = document.createElement('span');
-    const tam = 9 + Math.random() * 9, cor = CORES[Math.floor(Math.random() * CORES.length)];
+    const tam = 5 + Math.random() * 5, cor = CORES[Math.floor(Math.random() * CORES.length)];
     b.className = 'bola-natal'; b.setAttribute('aria-hidden', 'true');
     const sorte = Math.random();
-    if (sorte < 0.25) {
-      const t = 18 + Math.random() * 10;
+    if (sorte < 0.15) {
+      const t = 12 + Math.random() * 5;
       b.classList.add('figura'); b.textContent = sorte < 0.12 ? '🎅' : '🦌';
       b.style.width = b.style.height = t + 'px'; b.style.fontSize = t + 'px';
     } else {
@@ -43,11 +43,11 @@
     document.body.append(b); vivas++;
 
     const x = e.clientX - tam / 2, y = e.clientY - tam / 2;
-    const dx = (Math.random() - 0.5) * 70, cai = 90 + Math.random() * 90, giro = (Math.random() - 0.5) * 120;
+    const dx = (Math.random() - 0.5) * 40, cai = 50 + Math.random() * 50, giro = (Math.random() - 0.5) * 120;
     b.animate([
-      { transform: `translate(${x}px, ${y}px) scale(.4) rotate(0deg)`, opacity: 1 },
-      { transform: `translate(${x + dx * 0.4}px, ${y + cai * 0.25}px) scale(1) rotate(${giro / 2}deg)`, opacity: 1, offset: 0.3 },
+      { transform: `translate(${x}px, ${y}px) scale(.4) rotate(0deg)`, opacity: .75 },
+      { transform: `translate(${x + dx * 0.4}px, ${y + cai * 0.25}px) scale(1) rotate(${giro / 2}deg)`, opacity: .75, offset: 0.3 },
       { transform: `translate(${x + dx}px, ${y + cai}px) scale(.8) rotate(${giro}deg)`, opacity: 0 }
-    ], { duration: 1100 + Math.random() * 600, easing: 'cubic-bezier(.3,.1,.6,1)' }).onfinish = () => { b.remove(); vivas--; };
+    ], { duration: 800 + Math.random() * 400, easing: 'cubic-bezier(.3,.1,.6,1)' }).onfinish = () => { b.remove(); vivas--; };
   }
 })();

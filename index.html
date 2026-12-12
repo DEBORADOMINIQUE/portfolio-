@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
     --vinho: #6e1423; --vinho-escuro: #3d0b14;
@@ -335,6 +335,21 @@
 
   @media (max-width: 430px) { .topo .logo { font-size: 1rem; white-space: nowrap; } .topo .botao { padding: 0 12px; font-size: .78rem; white-space: nowrap; } .topo .caixa { gap: 8px; } }
 
+  /* Respiro, prova cedo e assinatura (11/12) */
+  @media (min-width: 861px) { section { padding: 104px 0; } .cabeca { margin-bottom: 44px; } }
+  @media (max-width: 860px) { section { padding: 84px 0; } }
+  .depo-curto { max-width: 680px; margin: 40px auto 8px; text-align: center; }
+  .depo-curto .estrelas { color: var(--dourado); letter-spacing: .2em; font-size: .95rem; }
+  .depo-curto blockquote { margin: 10px 0 14px; font-family: var(--titulo); font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.45; color: var(--texto); }
+  .depo-curto figcaption { display: inline-flex; align-items: center; gap: 10px; font-size: .88rem; color: var(--suave); }
+  .depo-curto figcaption img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  .depo-curto figcaption b { color: var(--texto); }
+  .pos-grade { text-align: center; margin-top: 40px; }
+  .pos-grade p { margin: 0 0 14px; color: var(--claro-suave); font-family: var(--titulo); font-style: italic; font-size: 1.15rem; }
+  .assinatura-mao { text-align: center; margin: 6px 0 0; font-family: "Allura", cursive; font-size: 3.2rem; line-height: 1; color: var(--vinho); }
+  .logo { font-family: "Allura", cursive !important; font-size: 1.85rem !important; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--vinho); }
+  @media (max-width: 430px) { .topo .logo { font-size: 1.55rem !important; } }
+
   /* Dúvidas */
   .duvidas { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
   .duvidas details { background: #fff; border-radius: 16px; padding: 4px 20px; box-shadow: 0 10px 24px -20px rgba(26, 16, 12, .5); }
@@ -446,10 +461,11 @@
     </div>
   </section>
 
-  <nav class="atalhos-nicho caixa" aria-label="Ver vídeos por nicho">
-    <p>Qual é o seu nicho? <span>Toque e vá direto para os vídeos</span></p>
-    <div class="atalhos-lista" id="atalhosNicho"></div>
-  </nav>
+  <figure class="depo-curto caixa aparecer">
+    <span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span>
+    <blockquote>"A Débora é super atenciosa, pontual e responsável, cumpre com os prazos sem problemas, segue o briefing perfeitamente…"</blockquote>
+    <figcaption><img src="img/logos/kaisan.jpg" alt=""><span><b>Kaisan</b> · Trabalharia comigo de novo</span></figcaption>
+  </figure>
 
   <ul class="mini-numeros caixa">
     <li><strong>10 anos</strong><span>como cabeleireira</span></li>
@@ -484,6 +500,7 @@
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por nicho"></div>
       <div class="galeria" id="galeria"></div>
       <div class="ver-mais"><button class="botao botao-borda" type="button" id="verMais" style="color:var(--creme)">Ver mais vídeos</button></div>
+      <div class="pos-grade"><p>Gostou de algum? Eu faço um assim para a sua marca.</p><a class="botao botao-dourado" data-whats="Olá, Débora! Vi seus vídeos no portfólio e quero um orçamento para a minha marca.">Pedir orçamento</a></div>
     </div>
   </section>
 
@@ -506,6 +523,7 @@
       </div>
       <ul class="chips-pessoais aparecer"><li>Rotina fitness &amp; yoga 🧘‍♀️</li><li>Mineira de BH ☕</li><li>Mãe de 4 gatos 🐾</li></ul>
       <p class="pessoal aparecer">Mineira de BH, 32 anos, casada com o Pedro e mãe da Pedrita, do Alemão, do Dom e do Naruto, meus quatro gatos que adoram aparecer nos vídeos.<br>No resto do tempo: yoga, treino, perfume e um bom livro de suspense.</p>
+      <p class="assinatura-mao aparecer" aria-hidden="true">Débora</p>
     </div>
   </section>
 
@@ -786,33 +804,6 @@ function filtrar(n) {
   desenharGaleria();
 }
 $('filtros').addEventListener('click', (e) => { const b = e.target.closest('[data-nicho]'); if (b) filtrar(b.dataset.nicho); });
-// Atalhos logo depois da capa: escolhe o nicho e desce direto para os vídeos
-// Foto que ilustra cada nicho: [arquivo, onde começa o topo da cabeça (0 a 1), onde fica o rosto na largura (0 a 1)]
-// O enquadramento é calculado na hora, para a cabeça nunca ser cortada em nenhum tamanho de tela
-const FOTO_NICHO = {
-  'Moda': ['img/moda.jpg', 0.2, 0.66], 'Beleza': ['img/ugc-natureface.jpg', 0.16, 0.52], 'Bem-estar': ['img/bemestar2.jpg', 0.04, 0.6],
-  'Experiências': ['img/ugcVontade.jpg', 0.26, 0.55], 'Casa e decoração': ['img/casa-larga3.jpg', 0.06, 0.66], 'Negócios e apps': ['img/negocios-larga3.jpg', 0.1, 0.735, 0.8]
-};
-$('atalhosNicho').innerHTML = NICHOS.filter((n) => n !== 'Todos').map((n) => { const [foto, topo, x, alvo] = FOTO_NICHO[n] || [`img/videos/${(VIDEOS.find((v) => v.nicho === n) || {}).youtube}.jpg`, 0.15, 0.5]; const qtd = VIDEOS.filter((v) => v.nicho === n).length;
-  return `<button type="button" data-ir-nicho="${esc(n)}"><img src="${foto}" alt="" loading="lazy" data-topo="${topo}" data-x="${x}" data-alvo="${alvo || 0.66}"><span class="an-nome">${esc(n)}</span><span class="an-qtd">Ver vídeos →</span></button>`; }).join('');
-// Enquadra cada foto: um respiro acima da cabeça e o rosto do lado oposto ao texto
-function enquadrarNichos() {
-  document.querySelectorAll('#atalhosNicho img').forEach((img) => {
-    if (!img.naturalWidth) return;
-    const W = img.clientWidth, T = img.clientHeight, k = Math.max(W / img.naturalWidth, T / img.naturalHeight);
-    const Ws = img.naturalWidth * k, Hs = img.naturalHeight * k, celular = innerWidth <= 1000;
-    const offY = Math.min(Math.max(+img.dataset.topo * Hs - T * 0.08, 0), Hs - T);
-    const offX = Math.min(Math.max(+img.dataset.x * Ws - W * (celular ? 0.5 : +img.dataset.alvo), 0), Ws - W);
-    img.style.objectPosition = `${-offX}px ${-offY}px`;
-  });
-}
-document.querySelectorAll('#atalhosNicho img').forEach((img) => img.addEventListener('load', enquadrarNichos));
-addEventListener('resize', enquadrarNichos); enquadrarNichos();
-$('atalhosNicho').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-ir-nicho]'); if (!b) return;
-  filtrar(b.dataset.irNicho);
-  $('filtros').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
 $('verMais').addEventListener('click', () => { limite = Infinity; desenharGaleria(); });
 desenharGaleria();
 

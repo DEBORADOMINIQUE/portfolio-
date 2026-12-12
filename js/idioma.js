@@ -94,6 +94,9 @@
     'Débora com o notebook no colo, sorrindo para a câmera': 'Débora with a laptop on her lap, smiling at the camera',
 
     // Briefing 11/12
+    '"A Débora é super atenciosa, pontual e responsável, cumpre com os prazos sem problemas, segue o briefing perfeitamente…"': '"Débora is very attentive, punctual and responsible, meets deadlines without any problems, follows the brief perfectly…"',
+    '· Trabalharia comigo de novo': '· Would work with me again', 'Gostou de algum? Eu faço um assim para a sua marca.': 'Like one of these? I\'ll make one like it for your brand.',
+    'Olá, Débora! Vi seus vídeos no portfólio e quero um orçamento para a minha marca.': 'Hi, Débora! I saw the videos in your portfolio and I\'d like a quote for my brand.',
     'Pacotes': 'Packages', 'Pedir orçamento no WhatsApp': 'Ask for a quote on WhatsApp', 'Ver vídeos do meu nicho': 'See videos in my niche',
     'Escolha o pacote': 'Pick the package', 'da sua marca': 'for your brand', 'Mais escolhido': 'Most popular', 'por mês': 'per month',
     'Quero esse pacote': 'I want this package', 'Adicionais': 'Add-ons',
