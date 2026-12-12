@@ -114,6 +114,7 @@
   .quadro-topo .tempo { font-size: .78rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
   .fala { font-family: var(--titulo); font-size: 1.08rem; line-height: 1.42; font-weight: 500; }
   .ver .fala::before { content: "“"; } .ver .fala::after { content: "”"; }
+  .ver .fala.sem-aspas::before, .ver .fala.sem-aspas::after { content: none; }
   .cena-txt { font-size: .88rem; color: var(--texto-suave); margin-top: 6px; }
   .na-tela { display: inline-block; margin-top: 8px; font-size: .78rem; font-weight: 600; background: rgba(201,168,106,.25); padding: 2px 8px; border-radius: 6px; }
   .rotulo-mini { display: block; font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--dourado-escuro); margin-top: 10px; }
@@ -387,6 +388,8 @@
       e.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && tag !== "p") { ev.preventDefault(); e.blur(); } });
     } else {
       e.textContent = obj[chave] || "";
+      // Fala que já tem aspas ou é só (indicação) não ganha aspas de novo
+      if (cls === "fala" && (/["“”]/.test(e.textContent) || /^\(.*\)$/.test(e.textContent.trim()))) e.classList.add("sem-aspas");
     }
     return e;
   }
