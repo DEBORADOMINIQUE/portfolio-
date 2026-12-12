@@ -33,7 +33,7 @@
     'Filtrar por nicho': 'Filter by niche', 'Todos': 'All', 'Ver mais vídeos': 'See more videos',
     'Recebidos Black Friday': 'Black Friday unboxing', 'Unboxing': 'Unboxing', 'Looks fitness Black Friday': 'Black Friday fitness looks', 'Provador': 'Try-on',
     'Comparativo': 'Comparison', 'Absorvente interno': 'Tampons', 'Problema x solução': 'Problem x solution', 'Experiência': 'Experience',
-    'Skincare pré-yoga': 'Pre-yoga skincare', 'Tutorial': 'Tutorial', 'Travesseiro': 'Pillow', 'Review': 'Review', 'Beauty coffee': 'Beauty coffee',
+    'Skincare pré-yoga': 'Pre-yoga skincare', 'Tutorial': 'Tutorial', 'Travesseiro': 'Pillow', 'Travesseiro novo': 'New pillow', 'Campanha nostálgica': 'Nostalgic campaign', 'Nostalgia': 'Nostalgia', 'Review': 'Review', 'Beauty coffee': 'Beauty coffee',
     '1ª versão': '1st version', '2ª versão': '2nd version', 'Rotina': 'Routine', 'Cursos online': 'Online courses', 'Collab': 'Collab',
     'Comparativo com o Pedro': 'Comparison with Pedro', 'Toalha': 'Towel', 'Luminária de chão': 'Floor lamp', 'Afiliada': 'Affiliate',
     'Chá para TPM': 'PMS tea', 'Relógio': 'Watch', 'Tênis no look completo': 'Sneakers in a full outfit', 'Tênis na beira da piscina': 'Sneakers by the pool',
