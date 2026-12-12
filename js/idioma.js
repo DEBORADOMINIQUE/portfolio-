@@ -162,7 +162,7 @@
     // Contato e rodapé
     'Contato': 'Contact', 'Vamos criar o vídeo': 'Shall we create', 'da sua marca?': 'your brand\'s video?', 'Falar no WhatsApp': 'Message me on WhatsApp',
     'Baixar mídia kit': 'Download media kit', 'Débora Dominique · Criadora UGC em Belo Horizonte ·': 'Débora Dominique · UGC creator in Belo Horizonte, Brazil ·',
-    'Falar comigo no WhatsApp': 'Message me on WhatsApp', 'Fechar vídeo': 'Close video',
+    'Falar comigo no WhatsApp': 'Message me on WhatsApp', 'Arraste para o lado para ver mais →': 'Swipe sideways to see more →', 'Vídeos anteriores': 'Previous videos', 'Próximos vídeos': 'Next videos', 'Oi, marca! 👋': 'Hi, brand! 👋', 'Tenho uma ideia de vídeo pro seu produto.': 'I have a video idea for your product.', 'Fechar vídeo': 'Close video',
 
     // Mensagens do WhatsApp
     'Olá, Débora! Vi o seu portfólio e quero conversar sobre um projeto de UGC.': 'Hi, Débora! I saw your portfolio and I\'d like to talk about a UGC project.',
