@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
   :root {
     --vinho: #6e1423; --vinho-escuro: #3d0b14;
@@ -348,9 +348,15 @@
   .depo-curto figcaption b { color: var(--texto); }
   .pos-grade { text-align: center; margin-top: 40px; }
   .pos-grade p { margin: 0 0 14px; color: var(--claro-suave); font-family: var(--titulo); font-style: italic; font-size: 1.15rem; }
-  .assinatura-mao { text-align: center; margin: 6px 0 0; font-family: "Allura", cursive; font-size: 3.2rem; line-height: 1; color: var(--vinho); }
-  .logo { font-family: "Allura", cursive !important; font-size: 1.85rem !important; font-weight: 400 !important; letter-spacing: 0 !important; color: var(--vinho); }
-  @media (max-width: 430px) { .topo .logo { font-size: 1.55rem !important; } }
+  /* Fonte de destaque: Archivo Expanded (parecida com a Integral que ela usa nas capas) */
+  :root { --destaque: "Archivo", "Arial Black", sans-serif; }
+  h1, h2 { font-family: var(--destaque); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.08; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+  .capa h1 { font-size: clamp(2rem, 3.9vw, 3.5rem); }
+  h1 em, h2 em { font-family: var(--titulo); text-transform: none; font-stretch: normal; letter-spacing: 0; font-size: 1.08em; }
+  .logo { font-family: var(--destaque) !important; font-stretch: 125%; font-weight: 800 !important; text-transform: uppercase; font-size: .95rem !important; letter-spacing: .01em !important; color: var(--vinho); }
+  .mini-numeros strong, .numero strong, .publico-grade strong, .preco strong, .publico-extra b { font-family: var(--destaque); font-stretch: 125%; font-weight: 800; }
+  @media (max-width: 430px) { .topo .logo { font-size: .66rem !important; } .topo .botao { padding: 0 10px; } .idioma button { padding-left: 8px; padding-right: 8px; } }
 
   /* Dúvidas */
   .duvidas { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
@@ -525,7 +531,6 @@
       </div>
       <ul class="chips-pessoais aparecer"><li>Rotina fitness &amp; yoga 🧘‍♀️</li><li>Mineira de BH ☕</li><li>Mãe de 4 gatos 🐾</li></ul>
       <p class="pessoal aparecer">Mineira de BH, 32 anos, casada com o Pedro e mãe da Pedrita, do Alemão, do Dom e do Naruto, meus quatro gatos que adoram aparecer nos vídeos.<br>No resto do tempo: yoga, treino, perfume e um bom livro de suspense.</p>
-      <p class="assinatura-mao aparecer" aria-hidden="true">Débora</p>
     </div>
   </section>
 
