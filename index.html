@@ -212,7 +212,8 @@
 
   /* Resultados */
   .numeros-grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  @media (min-width: 860px) { .numeros-grade { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 860px) { .numeros-grade { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 859px) { .numeros-grade > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
   .numero { background: #fff; border-radius: var(--raio); padding: 22px 18px; text-align: center; box-shadow: 0 14px 30px -22px rgba(26, 16, 12, .5); }
   .numero strong { display: block; font-family: var(--titulo); font-size: clamp(1.7rem, 4.5vw, 2.4rem); color: var(--vinho); line-height: 1.05; }
   .numero span { display: block; margin-top: 8px; font-size: .85rem; color: var(--suave); line-height: 1.35; }
@@ -294,6 +295,43 @@
   .presente span { font-weight: 500; }
   .outro { text-align: center; margin: 26px 0 0; color: var(--suave); }
   .outro a { color: var(--vinho); font-weight: 600; }
+
+  /* Briefing 11/12: capa com dois botões, chips pessoais, pacotes com preço, seletor */
+  .capa-botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .botao-capa2 { min-height: 58px; padding: 0 30px; color: var(--vinho); letter-spacing: .06em; }
+  @media (max-width: 760px) { .capa-botoes { flex-direction: column; } .botao-capa2 { width: 100%; } }
+  .chips-pessoais { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .chips-pessoais li { background: #fff; border-radius: 999px; padding: 8px 15px; font-size: .88rem; font-weight: 500; box-shadow: 0 8px 18px -14px rgba(26, 16, 12, .5); }
+  .filtros .qtd { display: inline-block; min-width: 22px; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: rgba(241, 230, 207, .16); font-size: .76rem; }
+  .filtros button[aria-pressed="true"] .qtd { background: rgba(42, 26, 20, .14); }
+  .publico-extra { margin: 16px 0 0; font-size: .92rem; color: var(--suave); }
+  .publico-extra b { font-family: var(--titulo); font-size: 1.2rem; color: var(--vinho); margin-right: 4px; }
+  @media (min-width: 960px) { .pacotes.pacotes-3 { grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: center; } .pacotes-3 .pacote.mais { padding-top: 40px; padding-bottom: 40px; } }
+  @media (min-width: 860px) and (max-width: 959px) { .pacotes.pacotes-3 { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+  .pacotes-3 { margin-top: 20px; }
+  .pacote.pct { padding: 32px 26px; }
+  .pacote.pct .para { margin: 8px 0 18px; }
+  .pacote .preco .mes { font-family: var(--corpo); font-size: .9rem; font-weight: 600; margin-left: 6px; }
+  .pacote.pct.mais { background: var(--vinho); color: var(--creme-claro); box-shadow: 0 26px 50px -26px rgba(110, 20, 35, .8); }
+  .pacote.pct.mais .preco { color: var(--creme-claro); }
+  .pacote.pct.mais .para { color: var(--claro-suave); }
+  .pacote.pct.mais li::before { color: var(--dourado); }
+  .pacote.pct.mais .faixa { background: var(--dourado); color: var(--marrom); }
+  .extras { max-width: 640px; margin: 44px auto 0; }
+  .extras h3 { text-align: center; font-size: 1.3rem; margin-bottom: 14px; }
+  .extras ul { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: var(--raio); box-shadow: 0 14px 30px -22px rgba(26, 16, 12, .5); }
+  .extras li { display: flex; justify-content: space-between; gap: 14px; padding: 14px 22px; font-size: .95rem; }
+  .extras li + li { border-top: 1px solid rgba(42, 26, 20, .08); }
+  .extras li b { color: var(--vinho); font-weight: 600; text-align: right; }
+  .condicoes { max-width: 640px; margin: 22px auto 0; text-align: center; font-size: .88rem; color: var(--suave); line-height: 1.6; }
+  .condicoes b { color: var(--texto); }
+  .seletor-dica { margin: 12px 0 0; color: var(--claro-suave); }
+  .seletor { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 620px; margin: 24px auto 20px; }
+  .seletor button { border: 1.5px solid rgba(241, 230, 207, .4); background: transparent; color: var(--creme-claro); border-radius: 999px; padding: 11px 18px; font: 600 .92rem var(--corpo); cursor: pointer; }
+  .seletor button[aria-pressed="true"] { background: var(--dourado); color: var(--marrom); border-color: transparent; }
+  .seletor button[aria-pressed="true"]::before { content: "✓ "; }
+  .seletor-enviar { min-width: min(320px, 100%); }
+  .contato .botoes { margin-top: 30px; }
 
   /* Dúvidas */
   .duvidas { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
@@ -379,10 +417,10 @@
       <a href="#trabalhos">Trabalhos</a>
       <a href="#porque">Papo rápido</a>
       <a href="#resultados">Resultados</a>
-      <a href="#pacotes">Formatos</a>
+      <a href="#pacotes">Pacotes</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="botao botao-vinho escondido" id="topoCta" data-whats="Olá, Débora! Vi o seu portfólio e quero conversar sobre um projeto de UGC.">Pedir orçamento</a>
+    <a class="botao botao-vinho" id="topoCta" data-whats="Olá, Débora! Vi o seu portfólio e quero um orçamento de UGC.">Pedir orçamento</a>
   </div>
 </header>
 
@@ -391,9 +429,6 @@
     <div class="capa-midia">
       <img class="capa-fundo" src="img/capa-nova.jpg" alt="Débora Dominique sentada numa poltrona, olhando para a câmera">
       <span class="balao recebido p1">10 anos como cabeleireira ✂️</span>
-      <span class="balao enviado p2">Rotina fitness &amp; yoga 🧘‍♀️</span>
-      <span class="balao recebido p3">Mineira de BH ☕</span>
-      <span class="balao enviado p4">Mãe de 4 gatos 🐾</span>
     </div>
     <div class="capa-veu" aria-hidden="true"></div>
     <div class="caixa capa-texto">
@@ -401,8 +436,11 @@
       <h1>Oi, marca! Eu sou a <em>Débora Dominique</em>.</h1>
       <p class="frase">Crio vídeos e fotos UGC com a minha rotina de verdade, do jeito que eu indicaria o seu produto para uma amiga. É assim que a sua cliente confia e compra.</p>
       <ul class="capa-nichos" aria-label="Nichos"><li>Beleza</li><li>Casa e rotina</li><li>Moda</li><li>Bem-estar</li><li>Negócios</li></ul>
-      <a class="botao botao-vinho botao-capa" data-whats="Olá, Débora! Vi o seu portfólio e quero um orçamento de UGC.">Entrar em contato</a>
       <p class="capa-prova"><b>Mais de 20 marcas</b> já confiaram, como Rejuv, Kaisan e Tampax.</p>
+      <div class="capa-botoes">
+        <a class="botao botao-vinho botao-capa" data-whats="Olá, Débora! Vi o seu portfólio e quero um orçamento de UGC.">Pedir orçamento no WhatsApp</a>
+        <a class="botao botao-borda botao-capa2" href="#trabalhos">Ver vídeos do meu nicho</a>
+      </div>
     </div>
   </section>
 
@@ -464,6 +502,7 @@
         </div>
         <div class="porque-foto aparecer"><img src="img/caneca.jpg" alt="Débora rindo no sofá, segurando uma caneca escrita ai mona então tá" loading="lazy"></div>
       </div>
+      <ul class="chips-pessoais aparecer"><li>Rotina fitness &amp; yoga 🧘‍♀️</li><li>Mineira de BH ☕</li><li>Mãe de 4 gatos 🐾</li></ul>
       <p class="pessoal aparecer">Mineira de BH, 32 anos, casada com o Pedro e mãe da Pedrita, do Alemão, do Dom e do Naruto, meus quatro gatos que adoram aparecer nos vídeos.<br>No resto do tempo: yoga, treino, perfume e um bom livro de suspense.</p>
     </div>
   </section>
@@ -478,7 +517,6 @@
         <div class="numero aparecer"><strong>+65 mil</strong><span>views no Instagram</span><small>Parksnet · Snowland</small></div>
         <div class="numero aparecer"><strong>2.245</strong><span>compartilhamentos no mesmo vídeo</span><small>Parksnet · Snowland</small></div>
         <div class="numero aparecer"><strong>+60</strong><span>seguidores novos com um único vídeo</span><small>Oásis da Vida Day Spa</small></div>
-        <div class="numero aparecer"><strong>+1M</strong><span>views em uma série minha</span><small>Conteúdo próprio</small></div>
       </div>
       <div class="publico aparecer">
         <h3>Meu público no <em>Instagram</em></h3>
@@ -487,6 +525,7 @@
           <div><strong>88,8%</strong><span>do público é feminino</span></div>
           <div><strong>62%</strong><span>tem entre 25 e 44 anos</span></div>
         </div>
+        <p class="publico-extra"><b>+1M</b> views em uma série do meu conteúdo próprio</p>
         <p class="publico-data">Dados do Instagram, atualizados em dezembro de 2026.</p>
         <a class="botao botao-borda" href="midia-kit-debora-dominique.pdf" target="_blank" rel="noopener" style="color:var(--vinho)">Baixar mídia kit completo</a>
       </div>
@@ -562,13 +601,16 @@
   <section id="pacotes">
     <div class="caixa">
       <div class="cabeca aparecer">
-        <span class="rotulo">Formatos</span>
-        <h2>Formatos que <em>eu crio</em></h2>
-        <p>Escolha o formato e me chama no WhatsApp: eu monto a proposta de acordo com o que a sua marca precisa.</p>
+        <span class="rotulo">Pacotes</span>
+        <h2>Escolha o pacote <em>da sua marca</em></h2>
         <p class="selo-uso">✓ Direito de uso por 6 meses incluso, inclusive em anúncios.</p>
       </div>
-      <div class="pacotes" id="listaPacotes"></div>
-      <p class="outro aparecer">Quer mais de um formato, vídeo em casal ou um pacote para o mês? <a data-whats="Olá, Débora! Vi seu portfólio e quero uma proposta personalizada para a minha marca." href="#">Me chama que eu monto.</a></p>
+      <div class="pacotes pacotes-3" id="listaPacotes"></div>
+      <div class="extras aparecer">
+        <h3>Adicionais</h3>
+        <ul id="listaAdicionais"></ul>
+      </div>
+      <p class="condicoes aparecer"><b>Condições gerais.</b> Vídeos verticais 9:16 em 4K, com legenda e até 2 ajustes inclusos. Pagamento 50% na assinatura e 50% na entrega, via Pix, com nota fiscal. Produto e frete por conta da marca. Direito de uso conta a partir da entrega.</p>
     </div>
   </section>
 
@@ -585,9 +627,11 @@
   <section class="escuro contato" id="contato">
     <div class="caixa aparecer">
       <span class="rotulo">Contato</span>
-      <h2>Vamos criar o vídeo <em>da sua marca?</em></h2>
+      <h2>Peça seu orçamento <em>em menos de 1 minuto</em></h2>
+      <p class="seletor-dica">Toque no que você precisa. A mensagem já vai pronta para o meu WhatsApp.</p>
+      <div class="seletor" id="seletor" role="group" aria-label="O que você precisa"></div>
+      <a class="botao botao-dourado seletor-enviar" id="seletorEnviar" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
       <div class="botoes">
-        <a class="botao botao-dourado" data-whats="Olá, Débora! Vi o seu portfólio e quero conversar sobre um projeto de UGC.">Falar no WhatsApp</a>
         <a class="botao botao-borda" href="mailto:contato@deboradominique.com?subject=Projeto%20de%20UGC" style="color:var(--creme)">contato@deboradominique.com</a>
         <a class="botao botao-borda" href="midia-kit-debora-dominique.pdf" target="_blank" rel="noopener" style="color:var(--creme)">Baixar mídia kit</a>
       </div>
@@ -667,23 +711,31 @@ const VIDEOS = [
   { nicho: 'Moda', titulo: 'Camiseta em casal', marca: 'Minimal Club', formato: 'Casal', youtube: 'Y6ZI7AHrTJY' }
 ];
 
-// Formatos (sem preço: o valor é combinado na conversa, de acordo com o escopo)
-const FORMATOS = [
-  { nome: 'Vídeo para anúncio', texto: 'Criativos para tráfego pago, com gancho forte e roteiro pensado para vender.', itens: ['Gancho nos 3 primeiros segundos', 'Ganchos extras para testar', 'Direito de uso em anúncios'], destaque: true },
-  { nome: 'Vídeo UGC orgânico', texto: 'Conteúdo para as redes da marca, com cara de indicação de amiga.', itens: ['Review e unboxing', 'Rotina e tutorial', 'Experiência em restaurante, salão ou clínica'] },
-  { nome: 'Fotos UGC', texto: 'O produto na rotina, para anúncio, site, marketplace e redes.', itens: ['Produto em uso', 'Detalhe e textura', 'Site e marketplace'] },
-  { nome: 'Collab', texto: 'Publicação em collab no meu Instagram, para o meu público conhecer a sua marca.', itens: ['Reels em collab', '18 mil seguidores', '88,8% de público feminino'] }
+// Pacotes (cada card no máximo 5 linhas; o detalhe fica nas condições gerais)
+const PACOTES = [
+  { nome: 'Teste que vende', preco: '690', para: 'Para testar anúncio sem compromisso grande.', itens: ['1 vídeo UGC para anúncio, com 2 aberturas extras para testar gancho', '3 fotos UGC', 'Roteiro aprovado antes de gravar', 'Direito de uso por 6 meses, inclusive em anúncios', 'Entrega em até 7 dias após receber o produto'] },
+  { nome: 'Rotina que converte', preco: '1.290', destaque: true, para: 'Conteúdo para anúncio e orgânico no mesmo mês.', itens: ['3 vídeos UGC com ângulos diferentes e abertura extra em cada um', '5 fotos UGC', 'Roteiros aprovados antes de gravar', 'Direito de uso por 6 meses, inclusive em anúncios', 'Entrega em até 10 dias após receber o produto'] },
+  { nome: 'Parceria do mês', preco: '2.490', mes: true, para: 'Presença constante sem montar equipe.', itens: ['6 vídeos UGC por mês, com calendário de entrega', '10 fotos UGC por mês', '1 collab no Instagram com stories de apoio', 'Direito de uso por 6 meses, inclusive em anúncios', 'Sem fidelidade'] }
 ];
+const ADICIONAIS = [
+  ['Vídeo em casal', '+ R$ 350 por vídeo'],
+  ['Collab avulsa no Instagram', 'R$ 700'],
+  ['Direito de uso por 12 meses', '+ 30% sobre o pacote'],
+  ['Exclusividade de categoria', 'sob consulta'],
+  ['Entrega expressa em 48 horas', '+ 30%, conforme agenda']
+];
+// Opções do seletor de orçamento (fim da página)
+const OPCOES_ORCAMENTO = ['Teste que vende', 'Rotina que converte', 'Parceria do mês', 'Vídeo em casal', 'Collab', 'Outro formato'];
 
 const DUVIDAS = [
-  { p: 'O direito de uso está incluso?', r: 'Sim. Todo conteúdo já inclui 6 meses de direito de uso, inclusive em anúncios. Mais tempo de uso entra à parte, e exclusividade é sob consulta.' },
+  { p: 'O direito de uso está incluso?', r: 'Sim. Todo conteúdo já inclui 6 meses de direito de uso, inclusive em anúncios. Para 12 meses, são mais 30% sobre o pacote, e exclusividade é sob consulta.' },
   { p: 'Qual o prazo?', r: 'Até 10 dias corridos depois de receber o produto. Tem data de campanha? Me avisa no início.' },
   { p: 'Você escreve o roteiro?', r: 'Sim. Eu proponho e você aprova antes de eu gravar. Se você já tiver um roteiro, eu gravo a partir dele.' },
   { p: 'Em que formato o vídeo chega?', r: 'Vertical 9:16, gravado em 4K com equipamento próprio, editado e com trilha licenciada.' },
   { p: 'Quantos ajustes estão inclusos?', r: 'Até 2 ajustes inclusos, depois que você vê a primeira versão.' },
-  { p: 'O vídeo em casal é um adicional?', r: 'Não. É um vídeo completo, gravado por mim e pelo Pedro, com orçamento próprio.' },
+  { p: 'O vídeo em casal é um adicional?', r: 'Sim. Gravado por mim e pelo Pedro, ele custa mais R$ 350 por vídeo.' },
   { p: 'O direito de uso vale para as fotos?', r: 'Sim. Os 6 meses valem para os vídeos e para as fotos.' },
-  { p: 'Você emite nota fiscal?', r: 'Sim. O pagamento é por Pix, com 50% na assinatura do contrato.' },
+  { p: 'Você emite nota fiscal?', r: 'Sim. O pagamento é por Pix, com 50% na assinatura do contrato e 50% na entrega.' },
   { p: 'O que são os ganchos extras?', r: 'São aberturas diferentes para o mesmo vídeo, para a marca testar qual prende mais no anúncio. Eles entram na proposta quando você pedir.' },
   { p: 'O que a collab inclui?', r: 'A publicação do vídeo em collab no meu perfil do Instagram, junto com o perfil da marca.' },
   { p: 'Você faz exclusividade?', r: 'Sim, sob consulta. Me chama no WhatsApp e me conta o período e o segmento.' },
@@ -721,9 +773,11 @@ function cartaoVideo(v) {
 function desenharGaleria() {
   const lista = VIDEOS.filter((v) => nicho === 'Todos' || v.nicho === nicho);
   $('galeria').innerHTML = lista.slice(0, limite).map(cartaoVideo).join('');
-  $('verMais').parentElement.hidden = lista.length <= limite;
+  const faltam = lista.length - limite;
+  $('verMais').parentElement.hidden = faltam <= 0;
+  $('verMais').textContent = faltam === 1 ? 'Ver mais 1 vídeo' : `Ver mais ${faltam} vídeos`;
 }
-$('filtros').innerHTML = NICHOS.map((n) => `<button type="button" aria-pressed="${n === nicho}" data-nicho="${esc(n)}">${esc(n)}</button>`).join('');
+$('filtros').innerHTML = NICHOS.map((n) => `<button type="button" aria-pressed="${n === nicho}" data-nicho="${esc(n)}"><span>${esc(n)}</span> <span class="qtd">${n === 'Todos' ? VIDEOS.length : VIDEOS.filter((v) => v.nicho === n).length}</span></button>`).join('');
 function filtrar(n) {
   nicho = n; limite = 8;
   $('filtros').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.nicho === n));
@@ -757,16 +811,32 @@ $('atalhosNicho').addEventListener('click', (e) => {
   filtrar(b.dataset.irNicho);
   $('filtros').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
-$('verMais').addEventListener('click', () => { limite += 8; desenharGaleria(); });
+$('verMais').addEventListener('click', () => { limite = Infinity; desenharGaleria(); });
 desenharGaleria();
 
-// Formatos
-$('listaPacotes').innerHTML = FORMATOS.map((f, i) => `<div class="pacote fmt aparecer ${f.destaque ? 'mais' : ''}">
-  <span class="formato-n">0${i + 1}</span>
-  <h3>${esc(f.nome)}</h3><p class="para">${esc(f.texto)}</p>
-  <ul>${f.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-  <a class="botao ${f.destaque ? 'botao-vinho' : 'botao-borda'}" data-whats="${esc(`Olá, Débora! Vi seu portfólio e quero um orçamento de ${f.nome}.`)}">Quero esse</a>
+// Pacotes
+$('listaPacotes').innerHTML = PACOTES.map((p) => `<div class="pacote pct aparecer ${p.destaque ? 'mais' : ''}">
+  ${p.destaque ? '<span class="faixa">Mais escolhido</span>' : ''}
+  <h3>${esc(p.nome)}</h3>
+  <p class="preco"><small>R$</small><strong>${p.preco}</strong>${p.mes ? '<span class="mes">por mês</span>' : ''}</p>
+  <p class="para">${esc(p.para)}</p>
+  <ul>${p.itens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+  <a class="botao ${p.destaque ? 'botao-dourado' : 'botao-vinho'}" data-whats="${esc(`Olá, Débora! Vi seu portfólio e quero o pacote ${p.nome}.`)}">Quero esse pacote</a>
 </div>`).join('');
+$('listaAdicionais').innerHTML = ADICIONAIS.map(([n, v]) => `<li><span>${esc(n)}</span><b>${esc(v)}</b></li>`).join('');
+
+// Seletor de orçamento: as opções marcadas montam a mensagem do WhatsApp
+$('seletor').innerHTML = OPCOES_ORCAMENTO.map((o) => `<button type="button" aria-pressed="false">${esc(o)}</button>`).join('');
+function mensagemOrcamento() {
+  const en = window.Idioma && Idioma.atual() === 'en';
+  const marcadas = [...$('seletor').querySelectorAll('[aria-pressed="true"]')].map((b) => (en ? Idioma.tr(b.dataset.orig || b.textContent) : (b.dataset.orig || b.textContent)));
+  if (en) return `Hi, Débora! I saw your portfolio and I'd like a quote${marcadas.length ? ' for: ' + marcadas.join(', ') : ''}.\n\nBrand:\nProduct:\nDeadline:`;
+  return `Olá, Débora! Vi seu portfólio e quero um orçamento${marcadas.length ? ' de: ' + marcadas.join(', ') : ''}.\n\nMarca:\nProduto:\nPrazo:`;
+}
+$('seletor').querySelectorAll('button').forEach((b) => { b.dataset.orig = b.textContent; });
+$('seletor').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); });
+$('seletorEnviar').addEventListener('click', () => { $('seletorEnviar').href = linkWhats(mensagemOrcamento()); });
+$('seletorEnviar').href = linkWhats(mensagemOrcamento());
 
 // Dúvidas
 $('listaDuvidas').innerHTML = DUVIDAS.map((d) => `<details class="aparecer"><summary>${esc(d.p)}</summary><p>${esc(d.r)}</p></details>`).join('');
@@ -781,7 +851,6 @@ function posicaoWhats() {
   const pc = document.getElementById('pacotes').getBoundingClientRect();
   const naTela = (r) => r.top < innerHeight && r.bottom > 0;
   wf.classList.toggle('escondido', capa.bottom > 120 || ct.top < innerHeight - 80 || naTela(pc));
-  document.getElementById('topoCta').classList.toggle('escondido', capa.bottom > 120);
 }
 addEventListener('scroll', posicaoWhats, { passive: true }); addEventListener('resize', posicaoWhats); posicaoWhats();
 
